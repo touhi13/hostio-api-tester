@@ -1,0 +1,29 @@
+meta {
+  name: Get Platform Settings
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/platform-settings
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Install-wide settings (general, mail, sms, stripe, bkash). Only the owner of
+  the install's first business (self-hosted edition); 403 for everyone else, so
+  the web app shows Settings → Platform on 200 only. Hosted edition: the
+  platform admin uses /api/v1/admin/platform-settings instead.
+
+  Secrets never come back: `value` is null and `has_value` says whether one is
+  set. `source` is `settings` (saved here) or `env` (.env / config default).
+}

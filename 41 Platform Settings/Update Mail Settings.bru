@@ -1,0 +1,38 @@
+meta {
+  name: Update Mail Settings
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/mail
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "mailer": "smtp",
+    "host": "smtp.example.com",
+    "port": 587,
+    "scheme": "smtp",
+    "username": "orders@example.com",
+    "password": "app-password",
+    "from_address": "orders@example.com",
+    "from_name": "The Golden Spoon"
+  }
+}
+
+docs {
+  Saves one group: general, mail, sms, stripe or bkash. Send only the fields
+  to change. null or "" removes a saved value (the .env value applies again);
+  a secret left out keeps its saved value. Applies from this request on.
+}
