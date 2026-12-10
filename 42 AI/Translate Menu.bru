@@ -1,0 +1,32 @@
+meta {
+  name: Translate Menu
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/ai/translate
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "language": "bn",
+    "only_missing": true
+  }
+}
+
+docs {
+  The language must be in the restaurant's menu_languages (PUT /restaurants/{id}).
+  202 with one draft whose entries list every text; approve with
+  {"entries": {"item:12:name": "..."}} to save only those. Frontend guide v78 section 114.
+}
