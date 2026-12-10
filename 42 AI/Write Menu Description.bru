@@ -1,0 +1,25 @@
+meta {
+  name: Write Menu Description
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/items/{{menu_item_id}}/ai/description
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owner and manager; needs ai_assistant. 202 with a queued draft (poll Get AI Draft);
+  422 errors.ai when AI is off or the month's cap is reached. Nothing is saved on the
+  item until the draft is approved. Frontend guide v76 section 112.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Approve AI Draft
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/drafts/{{ai_draft_id}}/approve
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "text": "Slow-cooked mutton layered with fragrant rice."
+  }
+}
+
+docs {
+  text is optional (max 500 for a menu description): without it the draft's own text is saved.
+  422 errors.draft when the draft is not ready.
+}

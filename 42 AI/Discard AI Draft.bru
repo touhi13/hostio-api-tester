@@ -1,0 +1,19 @@
+meta {
+  name: Discard AI Draft
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/drafts/{{ai_draft_id}}/discard
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
