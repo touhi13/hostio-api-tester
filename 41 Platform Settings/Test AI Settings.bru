@@ -1,0 +1,24 @@
+meta {
+  name: Test AI Settings
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/v1/platform-settings/ai/test
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Sends a short prompt with the saved AI settings (works before AI is turned on).
+  200 names the model that answered; 422 errors.ai says what to fix (no provider text).
+}

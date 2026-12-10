@@ -1,0 +1,35 @@
+meta {
+  name: Update AI Settings
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/ai
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "enabled": true,
+    "provider": "openai",
+    "api_key": "sk-your-key",
+    "model": "",
+    "url": ""
+  }
+}
+
+docs {
+  AI is off by default. provider: openai, anthropic, gemini, openrouter or ollama.
+  Empty model uses the provider's cheapest text model; empty url its own address
+  (set it for a self-run Ollama server). The key is stored encrypted and never returned.
+}

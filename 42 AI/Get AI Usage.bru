@@ -1,0 +1,25 @@
+meta {
+  name: Get AI Usage
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/usage
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owner and manager. This month's AI requests of the network against the plan's
+  max_ai_requests, per purpose, and whether AI is available now (reason: ai_off,
+  not_in_plan or quota_reached). Frontend guide v75 section 111.2.
+}
