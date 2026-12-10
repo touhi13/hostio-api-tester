@@ -1,0 +1,26 @@
+meta {
+  name: List Menu Tags
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/tags
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Any member. The fixed catalogue: allergens (the 14 EU allergens) and
+  dietary_labels, each { key, label } in display order. Dishes take both
+  lists, options take allergens. The guest menu carries the same catalogue
+  in data.tags (guide v79 §115).
+}

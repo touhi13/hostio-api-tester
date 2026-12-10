@@ -27,7 +27,9 @@ body:json {
       "station": "kitchen",
       "prepared_unit": "plate",
       "serving_size": 1,
-      "allows_live_cook": true
+      "allows_live_cook": true,
+      "allergens": ["gluten", "eggs", "milk"],
+      "dietary_labels": ["vegetarian"]
   }
 }
 
@@ -45,4 +47,7 @@ docs {
   A key the restaurant does not have returns 422 on station (guide v43 §79).
   allows_live_cook: optional, default true. false = the dish can only be
   sold up to its free ready plates (guide v47 §83).
+  allergens, dietary_labels: optional keys from GET menu/tags; unknown keys
+  return 422; saved in catalogue order, [] clears. Staff only, AI never sets
+  them (guide v79 §115).
 }
