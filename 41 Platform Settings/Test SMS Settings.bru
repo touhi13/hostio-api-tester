@@ -1,0 +1,32 @@
+meta {
+  name: Test SMS Settings
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/v1/platform-settings/sms/test
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "phone": "+15005550001"
+  }
+}
+
+docs {
+  Sends one text at once with the saved SMS settings (save first). phone is
+  required, with the country code. With driver log the text is only written to
+  the app log. 422 errors.phone, or errors.sms when the provider's keys are
+  missing or it refused the text (no provider text).
+}

@@ -20,6 +20,7 @@ auth:bearer {
 
 docs {
   Sends a test email to the signed-in user with the saved mail settings.
-  /platform-settings/stripe/test checks the saved Stripe secret key instead.
+  /platform-settings/stripe/test checks the saved Stripe secret key instead;
+  /platform-settings/sms/test (body {phone}) sends a test text.
   A failure is 422 with errors.mail or errors.stripe (no provider text).
 }

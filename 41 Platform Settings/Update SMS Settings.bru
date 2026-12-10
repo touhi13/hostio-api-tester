@@ -1,0 +1,37 @@
+meta {
+  name: Update SMS Settings
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/sms
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "driver": "twilio",
+    "from": "+15005550006",
+    "twilio_account_sid": "AC00000000000000000000000000000000",
+    "twilio_auth_token": "your-auth-token"
+  }
+}
+
+docs {
+  driver: log (texts go to the app log), twilio, vonage, msg91 or clickatell.
+  Each provider's fields carry only_when {field: driver, in: [...]} in GET:
+  twilio_account_sid / twilio_auth_token, vonage_api_key / vonage_api_secret,
+  msg91_auth_key / msg91_template_id (a template whose text is ##message##),
+  clickatell_api_key. from is the sender (number, sender ID or Twilio MG… SID);
+  MSG91 does not use it. Keys are stored encrypted and never returned.
+}
