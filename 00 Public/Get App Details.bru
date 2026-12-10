@@ -1,0 +1,21 @@
+meta {
+  name: Get App Details
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/api/v1/public/app
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  No token. The install's name (Platform settings > General, else APP_NAME) and whether
+  POST /auth/register accepts a new business (false on a self-hosted install once its
+  owner is pinned). Cacheable for five minutes (frontend guide v74 section 110.2).
+}
