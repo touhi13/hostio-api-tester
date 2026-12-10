@@ -1,0 +1,25 @@
+meta {
+  name: Explain Report
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/reports/sales/explain?preset=last_week&compare=previous_period
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Same query as GET reports/{report}. 202 with a read-only draft (saves_to_record false):
+  poll Get AI Draft, then Discard AI Draft. Needs analytics and ai_assistant.
+  Frontend guide v77 section 113.
+}
