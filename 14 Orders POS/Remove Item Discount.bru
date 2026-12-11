@@ -1,0 +1,23 @@
+meta {
+  name: Remove Item Discount
+  type: http
+  seq: 44
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/items/{{order_item_id}}/discount
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owner or manager. Takes the line's discount off and recomputes the totals.
+}

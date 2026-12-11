@@ -1,0 +1,36 @@
+meta {
+  name: Discount Item
+  type: http
+  seq: 43
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/items/{{order_item_id}}/discount
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "discount_type": "percent",
+    "discount_value": 25,
+    "reason": "Burnt edges"
+  }
+}
+
+docs {
+  Owner or manager (403 otherwise). flat or percent (percent at most 100),
+  reason required (max 120). Served lines may be discounted; cancelled ones
+  may not. A flat discount stops at line_total; a percent follows the
+  quantity. The line discount comes off before the order discount;
+  discount_amount on the order is every discount, line_discount_amount the
+  lines' share.
+}
