@@ -1,0 +1,33 @@
+meta {
+  name: Exempt From Tax
+  type: http
+  seq: 49
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "tax_exempt": true
+  }
+}
+
+docs {
+  Owner and manager (403 otherwise). Confirms the exemption of the check's
+  guest, who must be marked tax_exempt on their customer record (422
+  errors.tax_exempt otherwise); false withdraws it. The check is repriced
+  with no tax; tax_exempted_by and tax_exempt_amount come back. A guest's
+  phone alone never exempts a check. Guide v90 §126.3.
+}
