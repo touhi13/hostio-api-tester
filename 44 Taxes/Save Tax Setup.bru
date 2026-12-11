@@ -1,0 +1,47 @@
+meta {
+  name: Save Tax Setup
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/taxes
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "taxes": [
+          { "name": "VAT", "rate": 5, "applies_to_service_charge": true },
+          { "name": "City tax", "rate": 1 }
+      ],
+      "classes": [
+          { "name": "Standard", "is_default": true, "taxes": ["VAT", "City tax"] },
+          { "name": "Zero-rated", "taxes": [] }
+      ]
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.classes && res.body.data.classes.length) {
+    bru.setEnvVar("tax_class_id", res.body.data.classes[res.body.data.classes.length - 1].id);
+  }
+}
+
+docs {
+  Owner and manager. Sends both full lists: rows with an id update that row,
+  rows left out are deleted. Classes name their taxes by name; with any class,
+  exactly one is_default. 422 errors.classes for two defaults, an unknown tax
+  name or taxes without a class; errors.taxes / errors.classes for another
+  location's row id. Dishes of a deleted class use the default class. This
+  run replaces the demo VAT 5% with VAT 5% + City tax 1%. Guide v90 §126.1.
+}

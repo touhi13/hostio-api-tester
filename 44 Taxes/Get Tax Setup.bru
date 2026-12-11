@@ -1,0 +1,32 @@
+meta {
+  name: Get Tax Setup
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/taxes
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.classes && res.body.data.classes.length) {
+    bru.setEnvVar("tax_class_id", res.body.data.classes[res.body.data.classes.length - 1].id);
+  }
+}
+
+docs {
+  Owner and manager. The location's taxes (name, rate,
+  applies_to_service_charge) and tax classes (name, is_default, tax_ids, rate,
+  menu_items_count), with prices_include_tax and tax_rate (the default
+  class's rate). Guide v90 §126.1.
+}

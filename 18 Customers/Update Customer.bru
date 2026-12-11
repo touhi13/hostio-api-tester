@@ -21,6 +21,13 @@ auth:bearer {
 body:json {
   {
       "notes": "Prefers window seating",
-      "is_vip": true
+      "is_vip": true,
+      "tax_exempt": true,
+      "tax_exempt_number": "VAT-EX-2026-0999"
   }
+}
+
+docs {
+  tax_exempt and tax_exempt_number: the guest pays no tax on checks linked to
+  them (guide v90 §126.3).
 }

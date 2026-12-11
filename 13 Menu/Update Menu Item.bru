@@ -25,7 +25,8 @@ body:json {
       "shelf_life_hours": 6,
       "allows_live_cook": false,
       "allergens": ["gluten", "milk"],
-      "dietary_labels": ["vegetarian"]
+      "dietary_labels": ["vegetarian"],
+      "tax_class_id": {{tax_class_id}}
   }
 }
 
@@ -34,4 +35,7 @@ docs {
   and "" become null; another restaurant's category returns 422 on
   menu_category_id (guide v27 §62).
   allows_live_cook left out stays as it is (guide v47 §83).
+  tax_class_id picks the dish's tax class (null: the default class; another
+  location's class: 422 tax_class_id). tax_rate_override is no longer sent;
+  it comes back as the class's rate (guide v90 §126.2).
 }
