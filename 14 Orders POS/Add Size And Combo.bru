@@ -1,0 +1,47 @@
+meta {
+  name: Add Size And Combo
+  type: http
+  seq: 48
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/items
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "items": [
+          {
+              "menu_item_id": "{{menu_item_id}}",
+              "variant_id": "{{variant_id}}",
+              "quantity": 1
+          },
+          {
+              "menu_item_id": "{{combo_item_id}}",
+              "quantity": 1,
+              "combo_choices": [
+                  { "slot_id": "{{combo_slot_id}}", "option_id": "{{combo_option_id}}", "notes": "No onion" }
+              ]
+          }
+      ]
+  }
+}
+
+docs {
+  A dish with sizes needs variant_id; a combo needs one combo_choices row per
+  slot (slot_id, option_id, optional modifier_ids and notes). Add one row per
+  slot of your combo. The combo becomes one line per dish sharing combo.ref,
+  its price spread over them. 422 errors.items ("Choose a size for ...",
+  "Choose \"Drink\" for ..."). The POS offline queue (pos-sync add_items) and
+  Place Online Order take the same fields. Guide v89 §125.4.
+}

@@ -42,5 +42,7 @@ docs {
   Delivery: see Place Online Order (delivery).
   coupon_code (optional): a campaign code; a refused code stops the order with
   422 errors.coupon_code (unknown, expired or used-up codes share one message). Table QR uses type dine_in.
+  A dish with sizes needs variant_id and a combo needs combo_choices, as in
+  Orders POS / Add Size And Combo (guide v89 §125.4).
   Follow payment_url in the browser. bKash sends the guest back through Order bKash Callback.
 }

@@ -1,0 +1,44 @@
+meta {
+  name: Sync Sizes
+  type: http
+  seq: 31
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/items/{{menu_item_id}}/variants
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "variants": [
+          { "name": "Small 8\"", "price": 450, "recipe_multiplier": 0.7 },
+          { "name": "Regular 10\"", "price": 650 },
+          { "name": "Large 12\"", "price": 950, "recipe_multiplier": 1.4 }
+      ]
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.variants && res.body.data.variants.length) {
+    bru.setEnvVar("variant_id", res.body.data.variants[res.body.data.variants.length - 1].id);
+  }
+}
+
+docs {
+  Owner and manager. Sends the full list: rows with an id update that size,
+  sizes left out are deleted, [] removes them all. The dish's price becomes
+  the cheapest size's; order lines then need variant_id. recipe_multiplier
+  (0.1-10, default 1) scales the recipe for that size. 422 errors.variants for
+  a combo, a dish offered in a combo without a size, or a cooked-ahead-only
+  dish with a multiplier other than 1. Guide v89 §125.1.
+}

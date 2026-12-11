@@ -1,0 +1,54 @@
+meta {
+  name: Sync Combo
+  type: http
+  seq: 32
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/items/{{combo_item_id}}/combo
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "slots": [
+          {
+              "name": "Main",
+              "options": [ { "menu_item_id": "{{menu_item_id}}", "variant_id": "{{variant_id}}" } ]
+          },
+          {
+              "name": "Drink",
+              "options": [ { "menu_item_id": "{{menu_item_id}}", "variant_id": "{{variant_id}}", "upcharge": 0.5 } ]
+          }
+      ]
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.combo_slots && res.body.data.combo_slots.length) {
+    const slot = res.body.data.combo_slots[0];
+    bru.setEnvVar("combo_slot_id", slot.id);
+    if (slot.options.length) {
+      bru.setEnvVar("combo_option_id", slot.options[0].id);
+    }
+  }
+}
+
+docs {
+  Owner and manager. {{combo_item_id}} is a plain menu item (no sizes,
+  option groups, recipe or cooked-ahead stock) that becomes a combo; its
+  price is the combo price. Full list: slots with an id are updated, others
+  deleted; [] makes it a plain dish again. Each option is a dish of this
+  restaurant (variant_id required when it has sizes) with an optional
+  upcharge. The example offers one dish twice only to stay runnable: set real
+  dishes per slot. 422 errors.slots. Guide v89 §125.2.
+}
