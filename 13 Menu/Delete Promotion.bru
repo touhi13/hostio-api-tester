@@ -1,0 +1,24 @@
+meta {
+  name: Delete Promotion
+  type: http
+  seq: 30
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/promotions/{{promotion_id}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its discount comes off the lines of open checks at once (they are
+  repriced); closed checks keep what they were charged.
+}

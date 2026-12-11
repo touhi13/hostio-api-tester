@@ -1,0 +1,27 @@
+meta {
+  name: List Promotions
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/promotions
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every member may list. Automatic promotions of this location: percent_off
+  or buy_x_get_y on menu_category_ids / menu_item_ids, with days (1-7 or
+  null), starts_at/ends_at (HH:MM local, overnight allowed) and
+  starts_on/ends_on. They apply by themselves as line discounts whenever an
+  active check is priced.
+}

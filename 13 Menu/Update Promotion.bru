@@ -1,0 +1,34 @@
+meta {
+  name: Update Promotion
+  type: http
+  seq: 29
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/promotions/{{promotion_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "type": "buy_x_get_y",
+    "buy_quantity": 1,
+    "get_quantity": 1,
+    "days": [6, 7],
+    "starts_at": null,
+    "ends_at": null
+  }
+}
+
+docs {
+  Send only what changes. Switching the type clears the other type's fields.
+}

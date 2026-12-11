@@ -19,6 +19,7 @@ body:json {
       "type": "takeaway",
       "guest_name": "Online Oliver",
       "phone": "+15559876543",
+      "coupon_code": "JULY10",
       "items": [
           {
               "menu_item_id": "{{menu_item_id}}",
@@ -38,6 +39,8 @@ script:post-response {
 docs {
   201 includes payment_url when the restaurant can take an online payment.
   bKash (currency BDT, credentials saved, bkash_enabled) returns the restaurant's own bKash page. Otherwise Stripe Connect, when online prepay is on. Otherwise null, and the guest pays at the restaurant.
-  Delivery: see Place Online Order (delivery). Table QR uses type dine_in.
+  Delivery: see Place Online Order (delivery).
+  coupon_code (optional): a campaign code; a refused code stops the order with
+  422 errors.coupon_code (unknown, expired or used-up codes share one message). Table QR uses type dine_in.
   Follow payment_url in the browser. bKash sends the guest back through Order bKash Callback.
 }
