@@ -1,0 +1,33 @@
+meta {
+  name: Merge Checks
+  type: http
+  seq: 47
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/merge
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "source_order_id": 2
+  }
+}
+
+docs {
+  Moves every line of source_order_id onto this check; the source closes as
+  cancelled with merged_into_order_id (not counted as a cancel in reports).
+  422 errors.source_order_id: same check, another restaurant's, not active,
+  has payments, or has an order discount (manual, coupon, points).
+  Broadcasts merged for both checks.
+}

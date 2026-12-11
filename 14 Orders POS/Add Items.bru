@@ -24,7 +24,8 @@ body:json {
           {
               "menu_item_id": "{{menu_item_id}}",
               "quantity": 2,
-              "notes": "No onions"
+              "notes": "No onions",
+              "seat": 2
           }
       ]
   }
@@ -34,4 +35,8 @@ script:post-response {
   if (res.status === 200 && res.body.data && res.body.data.items && res.body.data.items.length) {
     bru.setEnvVar("order_item_id", res.body.data.items[res.body.data.items.length - 1].id);
   }
+}
+
+docs {
+  seat (1-99, optional) puts the line on a guest's seat, for Split By Seat.
 }

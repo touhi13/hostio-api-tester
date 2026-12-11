@@ -1,0 +1,27 @@
+meta {
+  name: Split By Seat
+  type: http
+  seq: 45
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/split-by-seat
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every seat but the lowest gets its own new check (same seating) with its
+  lines; the lowest seat and lines without a seat stay. 201 { original,
+  splits: [...] }. 422 errors.order with fewer than two seats. Seats come
+  from items.*.seat on Add Items or seat on Update Item. Broadcasts split and
+  created.
+}

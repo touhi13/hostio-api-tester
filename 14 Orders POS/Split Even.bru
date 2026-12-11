@@ -1,0 +1,29 @@
+meta {
+  name: Split Even
+  type: http
+  seq: 46
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/split-even?ways=3
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ways: 3
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Shares of what is left to pay (ways 2-20), adding up to the cent; the
+  first shares take the leftover cents. Changes nothing: take one payment
+  per share with Record Payment.
+}
