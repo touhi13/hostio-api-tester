@@ -1,0 +1,37 @@
+meta {
+  name: Update WhatsApp Settings
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/whatsapp
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "enabled": true,
+    "phone_number_id": "100000000000000",
+    "access_token": "your-system-user-token",
+    "template_language": "en",
+    "waitlist_template": "table_ready"
+  }
+}
+
+docs {
+  enabled: send guest messages on WhatsApp (SMS when WhatsApp refuses one).
+  phone_number_id: digits, from WhatsApp Manager → API setup. access_token is
+  stored encrypted and never returned. template_language: en, en_US, es, bn…
+  waitlist_template: an approved template (lowercase letters, digits, _) whose
+  body has {{1}} guest name and {{2}} restaurant name.
+}

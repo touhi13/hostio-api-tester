@@ -1,0 +1,33 @@
+meta {
+  name: Test WhatsApp Settings
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/api/v1/platform-settings/whatsapp/test
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "phone": "+15005550001"
+  }
+}
+
+docs {
+  Sends the table-ready template at once with the saved WhatsApp settings
+  (save first; works while enabled is off) and sample values: "Test guest"
+  and the app name. phone is required, with the country code. 422
+  errors.phone, or errors.whatsapp naming what to fix (missing settings,
+  token, template name and language, variables, allowed test recipients).
+}
