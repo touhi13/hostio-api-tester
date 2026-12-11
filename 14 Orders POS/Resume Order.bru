@@ -1,0 +1,24 @@
+meta {
+  name: Resume Order
+  type: http
+  seq: 42
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/resume
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Clears the hold so the order can be sent again. Resuming an order that is
+  not held changes nothing. Broadcasts OrderUpdated action resumed.
+}

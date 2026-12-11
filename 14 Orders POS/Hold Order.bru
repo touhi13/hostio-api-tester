@@ -1,0 +1,31 @@
+meta {
+  name: Hold Order
+  type: http
+  seq: 41
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/hold
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "note": "Blue jacket, back with cash"
+  }
+}
+
+docs {
+  Parks an active order: held_at, held_by and hold_note are set, and Send To
+  Kitchen answers 422 errors.order until Resume Order. The note is optional
+  (max 120); holding again replaces it. Broadcasts OrderUpdated action held.
+}
