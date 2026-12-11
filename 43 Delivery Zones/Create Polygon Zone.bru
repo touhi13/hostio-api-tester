@@ -1,0 +1,34 @@
+meta {
+  name: Create Polygon Zone
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-zones
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Mirpur",
+    "type": "polygon",
+    "polygon": [[23.795, 90.35], [23.795, 90.375], [23.815, 90.375], [23.815, 90.35]],
+    "fee": 180,
+    "minimum_order": 1500
+  }
+}
+
+docs {
+  3–100 points [latitude, longitude]. Overlapping zones are allowed; a point
+  takes the active zone with the lowest fee.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: List Delivery Zones
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-zones
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owner and manager; plan feature online_ordering. Zones in display order:
+  type radius (radius_km around the restaurant's latitude/longitude) or
+  polygon ([[latitude, longitude], ...]), with fee and minimum_order.
+}

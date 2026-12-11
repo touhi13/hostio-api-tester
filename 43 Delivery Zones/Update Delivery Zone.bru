@@ -1,0 +1,30 @@
+meta {
+  name: Update Delivery Zone
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-zones/{{delivery_zone_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "fee": 120,
+    "is_active": false
+  }
+}
+
+docs {
+  Send only the fields to change. Switching type clears the other shape.
+}

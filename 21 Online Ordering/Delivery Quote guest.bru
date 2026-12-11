@@ -1,0 +1,29 @@
+meta {
+  name: Delivery Quote (guest)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/delivery-quote
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "latitude": 23.77,
+    "longitude": 90.405
+  }
+}
+
+docs {
+  The zone, fee and minimum order for the point the guest picked. The demo
+  Golden Spoon point is 23.7461, 90.3742: this point is in "Up to 6 km" (fee
+  100, minimum 1000). No active zones: zone null, fee 0. Outside every zone:
+  422 errors.delivery_address.
+}

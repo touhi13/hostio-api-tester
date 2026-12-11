@@ -1,0 +1,31 @@
+meta {
+  name: Update Maps Settings
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/maps
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "google_maps_key": "your-google-maps-browser-key"
+  }
+}
+
+docs {
+  A Google Maps JavaScript API browser key. Not secret: GET /public/app
+  returns it as google_maps_key for the guest map, so restrict the key to the
+  web app's address in Google Cloud.
+}

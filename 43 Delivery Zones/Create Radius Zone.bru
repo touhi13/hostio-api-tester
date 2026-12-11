@@ -1,0 +1,40 @@
+meta {
+  name: Create Radius Zone
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-zones
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Up to 8 km",
+    "type": "radius",
+    "radius_km": 8,
+    "fee": 150,
+    "minimum_order": 1500
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.data) {
+    bru.setEnvVar("delivery_zone_id", res.body.data.id);
+  }
+}
+
+docs {
+  422 errors.type while the restaurant has no latitude and longitude (set
+  them with PUT /restaurants/{id}). radius_km 0.1–100.
+}

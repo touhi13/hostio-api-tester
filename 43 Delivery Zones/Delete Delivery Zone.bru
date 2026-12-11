@@ -1,0 +1,23 @@
+meta {
+  name: Delete Delivery Zone
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-zones/{{delivery_zone_id}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Orders keep their delivery_fee; their delivery_zone_id becomes null.
+}

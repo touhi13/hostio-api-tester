@@ -1,0 +1,46 @@
+meta {
+  name: Place Online Order (delivery)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "type": "delivery",
+      "guest_name": "Online Oliver",
+      "phone": "+8801711557020",
+      "delivery_address": "House 8, Road 4, Dhanmondi",
+      "delivery_latitude": 23.751,
+      "delivery_longitude": 90.379,
+      "items": [
+          {
+              "menu_item_id": "{{menu_item_id}}",
+              "quantity": 2
+          }
+      ]
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.data && res.body.data.tracking_token) {
+    bru.setEnvVar("tracking_token", res.body.data.tracking_token);
+  }
+}
+
+docs {
+  With active delivery zones the point is required (422 errors.delivery_address
+  without it or outside every zone) and the items' subtotal must reach the
+  zone's minimum (422 errors.items). data.order.delivery_fee is the zone's
+  fee and data.order.total includes it, untaxed. Without zones the point is
+  optional and the fee is 0.
+}
