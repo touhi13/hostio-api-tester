@@ -21,7 +21,8 @@ body:json {
 }
 
 docs {
-  gateway: one of the order's payment_options (bkash, stripe, paypal,
-  bank_transfer). Answers {type: redirect, url} or {type: instructions,
-  instructions}. Guide v97 section 133.2.
+  gateway: one of the order's payment_options (bkash, stripe, paypal, razorpay,
+  paystack, flutterwave, mollie, bank_transfer); email when that option has
+  needs_email (Paystack, Flutterwave). Answers {type: redirect, url} or {type:
+  instructions, instructions}. Guide v97 section 133.2, v98 section 134.2.
 }
