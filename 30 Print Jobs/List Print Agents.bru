@@ -1,0 +1,21 @@
+meta {
+  name: List Print Agents
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/print-agents
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner and manager. name, online (polled in the last 30 s), last_seen_at,
+  created_by. Never the token. Guide v95 §131.2.
+}

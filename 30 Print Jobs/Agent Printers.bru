@@ -1,0 +1,21 @@
+meta {
+  name: Agent Printers
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{base_url}}/api/v1/print-agent/printers
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{print_agent_token}}
+}
+
+docs {
+  Agent token (Create Print Agent). The active printers of the agent's
+  location. Guide v95 §131.2, mobile v46 §85.2.
+}

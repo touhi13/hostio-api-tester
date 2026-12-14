@@ -1,0 +1,27 @@
+meta {
+  name: Update Printer
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/printers/{{printer_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "paper_width": 58,
+      "is_active": true
+  }
+}
+
+docs {
+  Owner and manager. Any printer field. Guide v95 §131.1.
+}

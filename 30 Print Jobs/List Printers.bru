@@ -1,0 +1,27 @@
+meta {
+  name: List Printers
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/printers
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.length) {
+    bru.setEnvVar("printer_id", res.body.data[0].id);
+  }
+}
+
+docs {
+  Owner and manager. Printers by name; meta: unassigned_stations,
+  receipt_printer, queued_jobs, failed_jobs, agent_online. Guide v95 §131.1.
+}

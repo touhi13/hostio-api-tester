@@ -1,0 +1,21 @@
+meta {
+  name: Retry Failed Job
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/print-jobs/{{print_job_id}}/retry
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Any member. Puts a failed job back in the queue; 422 print_job unless it
+  failed. List failed jobs with Poll Queue and status=failed. Guide v95 §131.3.
+}

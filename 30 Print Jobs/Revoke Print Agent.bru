@@ -1,0 +1,20 @@
+meta {
+  name: Revoke Print Agent
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/print-agents/{{print_agent_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner and manager. The agent token answers 401 from now on. Guide v95 §131.2.
+}

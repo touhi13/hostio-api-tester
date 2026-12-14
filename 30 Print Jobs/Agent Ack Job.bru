@@ -1,0 +1,26 @@
+meta {
+  name: Agent Ack Job
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{base_url}}/api/v1/print-agent/jobs/{{print_job_id}}/ack
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{print_agent_token}}
+}
+
+body:json {
+  {
+      "status": "printed"
+  }
+}
+
+docs {
+  Agent token. printed or failed; another location's job answers 404.
+}

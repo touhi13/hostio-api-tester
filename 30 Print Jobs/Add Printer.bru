@@ -1,0 +1,39 @@
+meta {
+  name: Add Printer
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/printers
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "name": "Pastry printer",
+      "connection": "network",
+      "host": "192.0.2.23",
+      "paper_width": 80,
+      "prints_receipts": false,
+      "stations": ["pastry"]
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("printer_id", res.body.data.id);
+  }
+}
+
+docs {
+  Owner and manager. connection: network (host required, port 9100 by
+  default), bluetooth, usb, built_in (no address). paper_width 58 or 80.
+  Receipts, stations, or both. Guide v95 §131.1.
+}

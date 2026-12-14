@@ -1,0 +1,34 @@
+meta {
+  name: Create Print Agent
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/print-agents
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "name": "Counter POS"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("print_agent_id", res.body.data.agent.id);
+    bru.setEnvVar("print_agent_token", res.body.data.token);
+  }
+}
+
+docs {
+  Owner and manager. The token is shown only here; at most 10 agents per
+  location (422 print_agent). Guide v95 §131.2.
+}

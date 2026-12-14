@@ -1,0 +1,32 @@
+meta {
+  name: Agent Poll Jobs
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{base_url}}/api/v1/print-agent/jobs?limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 20
+  ~station: kitchen
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{print_agent_token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.length) {
+    bru.setEnvVar("print_job_id", res.body.data[0].id);
+  }
+}
+
+docs {
+  Agent token. Queued jobs of the agent's location, oldest first
+  (kitchen_ticket, receipt, test_page); meta.has_more. 401 when revoked.
+}
