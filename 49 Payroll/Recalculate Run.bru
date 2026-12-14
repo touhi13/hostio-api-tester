@@ -1,0 +1,21 @@
+meta {
+  name: Recalculate Run
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs/{{payroll_run_id}}/recalculate
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  payroll.manage, draft only. Re-reads punches, rates and the overtime
+  rule; keeps additions and deductions. Guide v102 section 138.3.
+}

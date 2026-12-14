@@ -1,0 +1,21 @@
+meta {
+  name: List Runs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  payroll.manage. Newest period first, with payslips_count. Guide v102
+  section 138.3.
+}

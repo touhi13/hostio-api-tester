@@ -1,0 +1,21 @@
+meta {
+  name: My Payslips
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/payslips/mine
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Every member, riders too. Own payslips of paid runs. Guide v102 section
+  138.7.
+}

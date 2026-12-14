@@ -1,0 +1,21 @@
+meta {
+  name: Approve Run
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs/{{payroll_run_id}}/approve
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner only. Draft to approved; needs a payslip (422 run). Guide v102
+  section 138.3.
+}

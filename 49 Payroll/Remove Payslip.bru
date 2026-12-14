@@ -1,0 +1,20 @@
+meta {
+  name: Remove Payslip
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/payslips/{{payslip_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  payroll.manage, draft only. Guide v102 section 138.4.
+}

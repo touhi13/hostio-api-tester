@@ -1,0 +1,21 @@
+meta {
+  name: Show Run
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs/{{payroll_run_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  payroll.manage. The run with its payslips; meta.open_entries counts
+  punches still open in the period. Guide v102 section 138.3.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Payslip PDF
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/payslips/{{payslip_id}}/pdf
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Own payslip of a paid run, or payroll.manage; 404 otherwise. Guide v102
+  section 138.7.
+}

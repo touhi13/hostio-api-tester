@@ -1,0 +1,27 @@
+meta {
+  name: Void Run
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs/{{payroll_run_id}}/void
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "reason": "Wrong hourly rate"
+  }
+}
+
+docs {
+  Owner only. Approved or paid; a paid run's journal is reversed. Guide
+  v102 section 138.5.
+}

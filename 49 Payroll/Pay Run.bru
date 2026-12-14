@@ -1,0 +1,29 @@
+meta {
+  name: Pay Run
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs/{{payroll_run_id}}/pay
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "paid_on": "2026-12-14",
+      "payment_method": "cash"
+  }
+}
+
+docs {
+  payroll.manage, approved only. payment_method cash, mobile or other (bank
+  transfer). Posts the salary journal with accounting on (422 entry_date in a
+  closed period). Guide v102 section 138.5.
+}

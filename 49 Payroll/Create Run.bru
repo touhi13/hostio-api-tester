@@ -1,0 +1,30 @@
+meta {
+  name: Create Run
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-07",
+      "notes": "Weekly wages"
+  }
+}
+
+docs {
+  payroll.manage. A draft with a payslip for everyone with closed punches
+  in the period. 422 period_end (over 62 days or after today), period_start
+  (overlaps a run). Guide v102 section 138.3.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Add Payslip
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payroll/runs/{{payroll_run_id}}/payslips
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "user_id": {{staff_id}}
+  }
+}
+
+docs {
+  payroll.manage, draft only. A member with no punches (pay a salary as an
+  addition). 422 user_id. Guide v102 section 138.4.
+}
