@@ -1,0 +1,21 @@
+meta {
+  name: My Deliveries
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/rider/deliveries?status=open
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Rider only. status=open (default) or delivered (today). Sign in as
+  rider@example.com. Guide v100 section 136.4.
+}

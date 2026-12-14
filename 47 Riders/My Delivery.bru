@@ -1,0 +1,20 @@
+meta {
+  name: My Delivery
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/rider/deliveries/{{order_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Rider only. Another rider's order is 404. Guide v100 section 136.4.
+}

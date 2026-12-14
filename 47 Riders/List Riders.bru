@@ -1,0 +1,21 @@
+meta {
+  name: List Riders
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/riders
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner, manager, host. Active riders with open deliveries, clocked-in state
+  and the last position while a delivery is open. Guide v100 section 136.3.
+}

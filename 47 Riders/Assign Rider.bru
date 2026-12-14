@@ -1,0 +1,27 @@
+meta {
+  name: Assign Rider
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/rider
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "rider_id": {{rider_id}}
+  }
+}
+
+docs {
+  Owner, manager, host. Hands a delivery order to a rider, or to another
+  rider before pickup. 422 rider_id or order. Guide v100 section 136.3.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Delivered
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/rider/deliveries/{{order_id}}/delivered
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Rider only. Needs picked up first (422 delivery_status). Guide v100
+  section 136.4.
+}

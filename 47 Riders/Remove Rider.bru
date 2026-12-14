@@ -1,0 +1,21 @@
+meta {
+  name: Remove Rider
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{order_id}}/rider
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner, manager, host. Takes the delivery back before pickup. Guide v100
+  section 136.3.
+}

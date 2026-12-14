@@ -1,0 +1,21 @@
+meta {
+  name: Picked Up
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/rider/deliveries/{{order_id}}/picked-up
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Rider only. delivery_status becomes out_for_delivery. Guide v100 section
+  136.4.
+}

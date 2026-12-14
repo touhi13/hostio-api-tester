@@ -1,0 +1,29 @@
+meta {
+  name: Send Location
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/rider/location
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "latitude": 23.7489,
+      "longitude": 90.3768,
+      "accuracy_meters": 12
+  }
+}
+
+docs {
+  Rider only, while a delivery is open (422 location otherwise). At most 60
+  a minute. Guide v100 section 136.4.
+}
