@@ -1,0 +1,33 @@
+meta {
+  name: Voids Report
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/reports/voids?preset=today
+  body: none
+  auth: bearer
+}
+
+params:query {
+  preset: today
+  ~user_id: 1
+  ~register_shift_id: 1
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owner and manager (analytics). Lines voided after the kitchen had them,
+  cancelled checks and refunds: KPIs voided, cancelled, refunded, events;
+  sections by_staff, trend, events. Filters user_id and register_shift_id;
+  meta.staff and meta.register_shifts list who and which shifts appear.
+  Guide v99 section 135.
+}
