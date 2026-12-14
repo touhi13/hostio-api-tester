@@ -1,0 +1,33 @@
+meta {
+  name: Run Update
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/system/update
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "confirm_backup": true
+  }
+}
+
+docs {
+  The install's owner, after backing up the database and storage/app/public.
+  Runs the pending migrations, clears cached config, routes and views,
+  restarts queue workers and records the version; answers {ran, status}.
+  422 errors.confirm_backup without the confirmation; 403 errors.demo on the
+  demo server; 5 a minute. Guide v92 §128.2.
+}

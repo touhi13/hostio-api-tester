@@ -1,0 +1,25 @@
+meta {
+  name: Get Update Status
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/system/update
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The install's owner. The code version, the version the database was last
+  brought to (installed_version), the database changes not applied yet
+  (pending_migrations), needs_update and the PHP version. Guide v92 §128.1.
+}
