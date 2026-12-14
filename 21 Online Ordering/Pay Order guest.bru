@@ -1,0 +1,27 @@
+meta {
+  name: Pay Order (guest)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base_url}}/api/v1/public/orders/{{tracking_token}}/pay
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "gateway": "bank_transfer"
+  }
+}
+
+docs {
+  gateway: one of the order's payment_options (bkash, stripe, paypal,
+  bank_transfer). Answers {type: redirect, url} or {type: instructions,
+  instructions}. Guide v97 section 133.2.
+}

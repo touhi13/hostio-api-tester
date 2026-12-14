@@ -1,0 +1,21 @@
+meta {
+  name: Approve Transfer
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/online-payments/{{online_payment_id}}/approve
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner and manager. Records the transfer on the order (method other,
+  reference bank:...). 422 unless it is a bank transfer waiting for review.
+}

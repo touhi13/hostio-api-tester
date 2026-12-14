@@ -1,0 +1,25 @@
+meta {
+  name: Report Bank Transfer (guest)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/api/v1/public/orders/{{tracking_token}}/bank-transfer
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:multipart-form {
+  payer_reference: TRX-58213
+  ~proof: @file()
+}
+
+docs {
+  payer_reference required; proof optional (JPG, PNG, WEBP or PDF, 5 MB).
+  One transfer per order waits for review at a time. Guide v97 section 133.3.
+}

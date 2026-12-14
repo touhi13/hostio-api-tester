@@ -1,0 +1,27 @@
+meta {
+  name: Reject Transfer
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/online-payments/{{online_payment_id}}/reject
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "reason": "No transfer with this reference arrived."
+  }
+}
+
+docs {
+  Owner and manager. The guest sees the reason on the tracking page and can
+  report the transfer again.
+}

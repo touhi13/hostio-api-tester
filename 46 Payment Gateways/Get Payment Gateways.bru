@@ -1,0 +1,22 @@
+meta {
+  name: Get Payment Gateways
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payment-gateways
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner and manager. Four rows: bkash, stripe (account connected or install),
+  paypal (mode, client_id, currencies), bank_transfer (account fields). Never a
+  secret. Guide v97 section 133.1.
+}

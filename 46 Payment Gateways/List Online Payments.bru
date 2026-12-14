@@ -1,0 +1,32 @@
+meta {
+  name: List Online Payments
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/online-payments?status=awaiting_review
+  body: none
+  auth: none
+}
+
+params:query {
+  status: awaiting_review
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.length) {
+    bru.setEnvVar("online_payment_id", res.body.data[0].id);
+  }
+}
+
+docs {
+  Owner and manager. Newest first, 100 at most; status awaiting_review
+  (default), pending, completed, rejected, cancelled, failed. Guide v97 section
+  133.3.
+}

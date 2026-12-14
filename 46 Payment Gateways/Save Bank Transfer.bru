@@ -1,0 +1,32 @@
+meta {
+  name: Save Bank Transfer
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/payment-gateways/bank-transfer
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "enabled": true,
+      "bank_name": "Demo Bank",
+      "account_name": "The Golden Spoon",
+      "account_number": "0123 4567 8901",
+      "branch": "Gulshan",
+      "instructions": "Write your order number in the transfer note."
+  }
+}
+
+docs {
+  Owner. account_name and account_number are needed to turn it on. Guide v97
+  section 133.1.
+}

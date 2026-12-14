@@ -1,0 +1,19 @@
+meta {
+  name: Get Transfer Receipt
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/online-payments/{{online_payment_id}}/proof
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner and manager. The receipt file the guest uploaded; 404 when none.
+}
