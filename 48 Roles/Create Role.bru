@@ -1,0 +1,30 @@
+meta {
+  name: Create Role
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/roles
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "name": "Bar lead",
+      "base_role": "server",
+      "permissions": ["orders.discount", "menu.availability", "register.manage"]
+  }
+}
+
+docs {
+  Owner only. base_role is manager, host, server or chef and cannot change
+  later. permissions may be empty. 422 name (taken here), base_role,
+  permissions.N. Guide v101 section 137.3.
+}

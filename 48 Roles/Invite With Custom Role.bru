@@ -1,0 +1,29 @@
+meta {
+  name: Invite With Custom Role
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/staff
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "email": "bar.lead@example.com",
+      "custom_role_id": {{custom_role_id}}
+  }
+}
+
+docs {
+  staff.manage. Send role or custom_role_id, not both (422 custom_role_id).
+  A role of another location answers 422 custom_role_id. Guide v101
+  section 137.4.
+}

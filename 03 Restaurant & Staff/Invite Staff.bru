@@ -30,8 +30,9 @@ body:json {
 
 docs {
   Creates a pending invitation (consent flow) - nothing is attached until the
-  invitee accepts the emailed link. Managers can invite host/server/chef;
-  owner/manager roles are owner-only.
+  invitee accepts the emailed link. Needs staff.manage; owner/manager roles
+  are owner-only, and nobody hands out a role holding a permission they lack.
+  Send custom_role_id instead of role for a custom role (48 Roles).
 
   The accept token is only sent by email. In local dev (MAIL_MAILER=log) find
   it in storage/logs/laravel.log and put it into the invitation_token env var.

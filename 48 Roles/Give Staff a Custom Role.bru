@@ -1,0 +1,29 @@
+meta {
+  name: Give Staff a Custom Role
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/staff/{{staff_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "custom_role_id": {{custom_role_id}}
+  }
+}
+
+docs {
+  staff.manage. The member's role becomes the custom role's base role;
+  send "role" instead to go back to a built-in role, or custom_role_id null
+  to drop it. 403 for owner or manager roles unless you are the owner, and
+  for a role holding a permission you lack. Guide v101 section 137.4.
+}

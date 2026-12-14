@@ -1,0 +1,22 @@
+meta {
+  name: List Roles
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/roles
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  staff.manage. The permission catalogue (grouped), the six built-in roles
+  with their fixed permissions, and this location's custom roles with
+  members_count and invitations_count. Guide v101 section 137.3.
+}

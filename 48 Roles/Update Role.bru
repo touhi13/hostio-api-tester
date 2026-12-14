@@ -1,0 +1,29 @@
+meta {
+  name: Update Role
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/roles/{{custom_role_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "name": "Shift lead",
+      "permissions": ["orders.discount", "orders.cancel", "deliveries.dispatch", "gift_cards.manage", "menu.availability", "register.manage"]
+  }
+}
+
+docs {
+  Owner only. Send the full new permission list; every member holding the
+  role changes at once. A role of another restaurant answers 404. Guide
+  v101 section 137.3.
+}

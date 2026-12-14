@@ -1,0 +1,21 @@
+meta {
+  name: Delete Role
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/roles/{{custom_role_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owner only. 422 role while staff or open invitations hold it (the demo
+  Shift lead is held by lead@example.com). Guide v101 section 137.3.
+}
