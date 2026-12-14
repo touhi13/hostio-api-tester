@@ -13,3 +13,9 @@ get {
 headers {
   Accept: application/json
 }
+
+docs {
+  Items carry line_total, discount_amount, discount_reason (a promotion name
+  only; null for a manager discount) and promotion_id; the order
+  line_discount_amount (frontend guide v93 section 129.1).
+}

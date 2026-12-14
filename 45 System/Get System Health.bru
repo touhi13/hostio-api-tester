@@ -1,0 +1,26 @@
+meta {
+  name: Get System Health
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/v1/system/health
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The install's owner. Whether the scheduler's cron fires (last_run_at,
+  running), the queue (connection, from_scheduler, waiting, failed), realtime
+  (enabled, poll_seconds, connection), storage_linked and the PHP version.
+  Guide v93 §129.3.
+}
