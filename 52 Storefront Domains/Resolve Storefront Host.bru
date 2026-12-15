@@ -1,0 +1,20 @@
+meta {
+  name: Resolve Storefront Host
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/public/storefront-domains/resolve?host=order.golden-spoon.test
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Public. Which restaurant a subdomain or verified custom domain serves;
+  404 when none. ?domain= works too (Caddy on-demand TLS ask). Guide v110 section 146.4.
+}

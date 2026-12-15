@@ -1,0 +1,32 @@
+meta {
+  name: Update Storefront Domain
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/storefront-domain
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "subdomain": "golden-spoon",
+      "custom_domain": "order.golden-spoon.test"
+  }
+}
+
+docs {
+  settings.manage. custom_domain null removes it; a new one starts pending
+  with a new TXT value. 422 subdomain (reserved or taken), custom_domain
+  (the platform's own, or verified by another restaurant). Guide v110 section 146.2.
+}

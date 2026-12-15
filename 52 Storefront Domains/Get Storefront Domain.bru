@@ -1,0 +1,25 @@
+meta {
+  name: Get Storefront Domain
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/storefront-domain
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  settings.manage. Subdomain, its host (null without SAAS_STOREFRONT_ROOT_DOMAIN),
+  the custom domain with its status and the DNS records to add. SaaS only.
+  Guide v110 section 146.2.
+}
