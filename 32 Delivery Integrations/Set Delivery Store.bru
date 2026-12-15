@@ -1,0 +1,33 @@
+meta {
+  name: Set Delivery Store
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-store
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "action": "pause",
+      "minutes": 30
+  }
+}
+
+docs {
+  action open, close or pause (minutes 5-240, only with pause); optional
+  delivery_integration_id for one app, else every app. 422 action when no
+  app takes store changes (the demo integration has no callback URL).
+  Guide v119 section 156.3, mobile v60 section 99.
+}

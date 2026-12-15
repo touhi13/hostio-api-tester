@@ -1,0 +1,25 @@
+meta {
+  name: Delivery Store
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-store
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The store on each delivery app that takes store changes (open, closed
+  or paused, why, and what the app was last told) and the status they
+  share. deliveries.dispatch or settings.manage. Guide v119 section 156.3.
+}
