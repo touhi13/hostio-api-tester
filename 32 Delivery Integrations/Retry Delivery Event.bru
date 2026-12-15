@@ -1,0 +1,24 @@
+meta {
+  name: Retry Delivery Event
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/events/{{delivery_event_id}}/retry
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Sends a failed outbound status, accept or reject message again; 422
+  event for anything else. Guide v117 section 153.2.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Export Delivery Events
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/events/export?from=2026-12-09&to=2026-12-15
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  CSV of the masked message log, at most 31 days (last 7 by default).
+  Guide v117 section 153.3.
+}

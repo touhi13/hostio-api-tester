@@ -1,0 +1,25 @@
+meta {
+  name: Send Sample Order
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/simulate
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A sample order through the real webhook path (signature, mapping,
+  acceptance, log). Demo server and non-production installs only; 422
+  integration otherwise or with no mapped item. Guide v117 section 153.4.
+}
