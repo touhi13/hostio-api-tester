@@ -1,0 +1,24 @@
+meta {
+  name: List Providers
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/providers
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Providers this install can connect: capabilities and credential_fields
+  for the connect form. Guide v114 section 150.1.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: List Item Mappings
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/mappings
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  App item id to dish (and size). Demo: DA-101, DA-102, DA-205.
+  Guide v114 section 150.3.
+}

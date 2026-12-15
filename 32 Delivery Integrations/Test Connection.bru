@@ -1,0 +1,24 @@
+meta {
+  name: Test Connection
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/test
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  {ok, message, http_status}. Generic: a signed {"event":"test"} to the
+  callback URL (public https only). Guide v114 section 150.2.
+}

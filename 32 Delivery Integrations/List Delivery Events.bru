@@ -1,0 +1,24 @@
+meta {
+  name: List Delivery Events
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/events?per_page=25
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Messages to and from the app, newest first, guest details masked,
+  kept 30 days. Guide v114 section 150.4.
+}
