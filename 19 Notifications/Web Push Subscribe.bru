@@ -1,0 +1,35 @@
+meta {
+  name: Web Push Subscribe
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/push/web/subscriptions
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/replace-with-a-real-subscription",
+      "keys": {
+          "p256dh": "replace-with-PushSubscription-keys-p256dh-base64url-of-the-browser",
+          "auth": "replace-with-auth-16b"
+      }
+  }
+}
+
+docs {
+  The browser PushSubscription.toJSON(). Only https endpoints of the known
+  push services are accepted (422 endpoint). Real keys come from a browser;
+  this sample is refused by validation. Guide v112 section 148.1.
+}

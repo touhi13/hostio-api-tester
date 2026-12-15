@@ -1,0 +1,30 @@
+meta {
+  name: Web Push Unsubscribe
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{base_url}}/api/v1/push/web/subscriptions
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/replace-with-a-real-subscription"
+  }
+}
+
+docs {
+  Forget this browser (turning push off, and before sign-out).
+  Guide v112 section 148.1.
+}

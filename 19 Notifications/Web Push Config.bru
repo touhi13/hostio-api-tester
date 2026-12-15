@@ -1,0 +1,25 @@
+meta {
+  name: Web Push Config
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/push/web/config
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  enabled and the VAPID public key (base64url) for applicationServerKey.
+  enabled false: push is off on this server (on Windows, set OPENSSL_CONF).
+  Guide v112 section 148.1.
+}
