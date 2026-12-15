@@ -1,0 +1,24 @@
+meta {
+  name: Channel Prices
+  type: http
+  seq: 33
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/items/{{menu_item_id}}/channel-prices
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A dish's own prices for dine_in, takeaway, delivery and delivery_app
+  (every app, or one integration). menu.manage. Guide v120 section 157.2.
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Replace Channel Prices
+  type: http
+  seq: 34
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/items/{{menu_item_id}}/channel-prices
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "prices": [
+          { "channel": "takeaway", "price": 430 },
+          { "channel": "delivery", "price": 480 },
+          { "channel": "delivery_app", "delivery_integration_id": null, "price": 520 }
+      ]
+  }
+}
+
+docs {
+  Replaces every channel price of the dish (empty list = menu price
+  everywhere). A dish with sizes needs menu_item_variant_id on each row;
+  delivery_integration_id only on delivery_app rows. 422 prices.N with the
+  reason. Guide v120 section 157.2.
+}
