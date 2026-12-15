@@ -1,0 +1,27 @@
+meta {
+  name: Sync Plan to Stripe
+  type: http
+  seq: 45
+}
+
+post {
+  url: {{base_url}}/api/v1/admin/plans/{{plan_id}}/stripe-sync
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+docs {
+  Syncs the plan's Stripe product and monthly price now. Saving a plan
+  queues the same sync. Answers 200 with stripe_sync.status (synced,
+  failed with the Stripe error code, not_configured, not_needed). A new
+  price archives the old one; subscribers already on it keep it.
+  Guide v108 section 144.
+}
