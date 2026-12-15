@@ -1,0 +1,34 @@
+meta {
+  name: Match App Items
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/mappings/match
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "items": [
+          { "external_item_id": "DA-102", "external_name": "Fuchka" },
+          { "external_item_id": "DA-300", "external_name": "Mango Lassi" }
+      ]
+  }
+}
+
+docs {
+  Suggests a dish (and size) for each app item, by a dish- id from a
+  menu push or by name; nothing is saved (keep the rows with PUT
+  mappings). 1 to 2000 items, distinct ids. Guide v118 section 154.5.
+}

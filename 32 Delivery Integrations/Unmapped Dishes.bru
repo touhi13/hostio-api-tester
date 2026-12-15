@@ -1,0 +1,24 @@
+meta {
+  name: Unmapped Dishes
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/mappings/unmapped
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Dishes and sizes in active categories that no app item is mapped to.
+  Guide v118 section 154.5.
+}

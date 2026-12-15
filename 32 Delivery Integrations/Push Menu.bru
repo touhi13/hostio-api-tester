@@ -1,0 +1,25 @@
+meta {
+  name: Push Menu
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/menu/push
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Queues a push of the whole menu (202). 422 integration when the
+  integration is off or has no callback URL (the demo integration has
+  none). The log shows a menu line per attempt. Guide v118 section 154.3.
+}

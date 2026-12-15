@@ -1,0 +1,25 @@
+meta {
+  name: Menu Preview
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/menu
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  What a menu push would send and change on the app (added, changed with
+  fields, removed since the last push); can_push, new_mappings,
+  menu_pushed_at. Sends nothing. Guide v118 section 154.2.
+}
