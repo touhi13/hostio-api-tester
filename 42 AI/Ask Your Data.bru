@@ -1,0 +1,34 @@
+meta {
+  name: Ask Your Data
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/ask
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "question": "Which dish sold best last week?",
+      "from": null,
+      "to": null
+  }
+}
+
+docs {
+  reports.view, analytics and ai_assistant plan features. 202 with a
+  data_question draft: poll Get AI Draft until ready; text is the answer and
+  sources lists the reports or statements the figures come from. Read-only:
+  approve answers 422, discard closes it. Guide v107 section 143.
+}
