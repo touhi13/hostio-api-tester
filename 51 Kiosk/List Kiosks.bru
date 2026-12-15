@@ -1,0 +1,21 @@
+meta {
+  name: List Kiosks
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/kiosks
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  settings.manage. With card_payments (reader, card-terminals, Stripe,
+  open register). Guide v104 section 140.1.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Kiosk Order Status
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/api/v1/kiosk/orders/{{kiosk_order_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{kiosk_token}}
+}
+
+docs {
+  Own orders of the last 6 hours (else 404). Poll while paying by card.
+  Guide v104 section 140.3.
+}

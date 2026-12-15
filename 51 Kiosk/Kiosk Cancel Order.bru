@@ -1,0 +1,20 @@
+meta {
+  name: Kiosk Cancel Order
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/api/v1/kiosk/orders/{{kiosk_order_id}}/cancel
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{kiosk_token}}
+}
+
+docs {
+  Only unpaid and not yet sent (422 order). Guide v104 section 140.4.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: New Kiosk Link
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/kiosks/{{kiosk_id}}/rotate
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  settings.manage. A new token once; the kiosk on the old one is signed out.
+  Guide v104 section 140.1.
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Kiosk Start
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/api/v1/kiosk
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{kiosk_token}}
+}
+
+docs {
+  The kiosk's own token (demo: demo-kiosk). 401 unknown token, 402
+  suspended or no subscription. The menu is GET public/menu/{slug}. Guide
+  v104 section 140.2.
+}

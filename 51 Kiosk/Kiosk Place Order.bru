@@ -1,0 +1,31 @@
+meta {
+  name: Kiosk Place Order
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/v1/kiosk/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{kiosk_token}}
+  Idempotency-Key: {{$guid}}
+}
+
+body:json {
+  {
+      "type": "takeaway",
+      "payment": "counter",
+      "guest_name": "Sam",
+      "items": [{ "menu_item_id": 1, "quantity": 2 }]
+  }
+}
+
+docs {
+  payment card or counter. card_error says why the reader could not start.
+  422 type, payment, restaurant (closed). Guide v104 section 140.2.
+}

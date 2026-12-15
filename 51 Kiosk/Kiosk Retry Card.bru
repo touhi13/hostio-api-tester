@@ -1,0 +1,21 @@
+meta {
+  name: Kiosk Retry Card
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/api/v1/kiosk/orders/{{kiosk_order_id}}/pay
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{kiosk_token}}
+}
+
+docs {
+  Start the card payment again on the kiosk's reader. Guide v104 section
+  140.3.
+}

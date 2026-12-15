@@ -1,0 +1,32 @@
+meta {
+  name: Add Kiosk
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/kiosks
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "name": "Entrance kiosk",
+      "terminal_reader_id": null,
+      "order_types": ["takeaway", "dine_in"],
+      "pay_at_counter": true,
+      "idle_seconds": 90
+  }
+}
+
+docs {
+  settings.manage. The answer carries the token once; open the kiosk at the
+  web app's /kiosk/{token}. 422 terminal_reader_id, pay_at_counter (no reader
+  and no counter), name (10 kiosks). Guide v104 section 140.1.
+}
