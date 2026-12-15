@@ -1,0 +1,29 @@
+meta {
+  name: Upload Storefront Banner
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/attachments
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:multipart-form {
+  file: @file()
+  attachable_type: restaurant
+  attachable_id: {{restaurant_id}}
+  collection: banner
+}
+
+docs {
+  settings.manage. Pick a wide image (about 1600 x 500); a new banner
+  replaces the old one. A branch without its own shows its flagship's.
+  Guide v105 section 141.1.
+}

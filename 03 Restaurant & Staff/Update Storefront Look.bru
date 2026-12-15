@@ -1,0 +1,33 @@
+meta {
+  name: Update Storefront Look
+  type: http
+  seq: 15
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "storefront_theme": "classic",
+      "brand_color": "#B45309",
+      "storefront_layout": "grid",
+      "storefront_tagline": "Home-style Bangladeshi cooking in Dhanmondi"
+  }
+}
+
+docs {
+  settings.manage. Theme classic, fresh or night; brand_color #RRGGBB or null
+  (the theme's); layout grid or list; tagline up to 120. Brand settings:
+  locked at a branch. The banner is an attachment (collection banner on the
+  restaurant). Guests read restaurant.theme on the public menu. Guide v105
+  section 141.
+}
