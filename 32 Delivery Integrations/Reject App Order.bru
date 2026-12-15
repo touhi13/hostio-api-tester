@@ -1,0 +1,32 @@
+meta {
+  name: Reject App Order
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{marketplace_order_id}}/marketplace/reject
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "reason": "busy",
+      "note": null
+  }
+}
+
+docs {
+  orders.cancel or deliveries.dispatch. reason: busy, item_unavailable,
+  closed or other. The order is cancelled and the app told why.
+  Guide v115 section 151.
+}

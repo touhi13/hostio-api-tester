@@ -13,19 +13,35 @@ post {
 headers {
   Accept: application/json
   Content-Type: application/json
-  X-Hostio-Signature: hmac-sha256-of-raw-body-with-webhook-secret
 }
 
 body:json {
   {
-      "customer": {"name": "Delivery Dan", "phone": "+15550001111"},
-      "delivery_address": "500 Main St",
+      "external_id": "set-by-the-script",
+      "customer": {"name": "Delivery guest", "phone": "+8801700000000"},
+      "delivery_address": "House 7, Road 11, Banani",
       "items": [
-          {"external_id": "EXT-SKU-1", "quantity": 2}
+          {"external_id": "DA-101", "quantity": 2},
+          {"external_id": "DA-205", "quantity": 1}
       ]
   }
 }
 
+script:pre-request {
+  // Signs the body like a delivery app: HMAC-SHA256 of the raw body with the
+  // integration's webhook secret (the demo's is demo-delivery-secret), and a
+  // new order id each time.
+  const crypto = require('crypto');
+  const secret = bru.getEnvVar('delivery_webhook_secret') || 'demo-delivery-secret';
+  const data = req.getBody();
+  data.external_id = 'DA-' + Date.now();
+  const raw = JSON.stringify(data);
+  req.setBody(raw);
+  req.setHeader('X-Hostio-Signature', crypto.createHmac('sha256', secret).update(raw).digest('hex'));
+}
+
 docs {
-  Signature = HMAC-SHA256(raw request body, integration webhook_secret).
+  The demo integration (The Golden Spoon) waits up to 10 minutes for staff
+  to accept, so this creates a pending delivery app order. Signature =
+  HMAC-SHA256(raw body, webhook secret). Guide v114 section 150, v115 section 151.
 }

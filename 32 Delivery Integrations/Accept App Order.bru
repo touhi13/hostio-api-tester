@@ -1,0 +1,31 @@
+meta {
+  name: Accept App Order
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{marketplace_order_id}}/marketplace/accept
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "prep_minutes": 20
+  }
+}
+
+docs {
+  A pending delivery app order: accepted, sent to the kitchen when the
+  restaurant sends online orders straight away; 422 order when not waiting
+  or the time is up. Guide v115 section 151.
+}
