@@ -1,0 +1,32 @@
+meta {
+  name: Campaign Copy With AI
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/campaigns/{{campaign_id}}/ai/copy
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "brief": "Bring back weekday lunch guests"
+  }
+}
+
+docs {
+  campaigns.manage, CRM and ai_assistant. 202 with a campaign_copy draft:
+  poll GET ai/drafts/{id}, then approve with entries {subject, body,
+  sms_body} (only the parts to keep) or discard. Nothing is sent. 422
+  campaign once sent. Guide v106 section 142.2.
+}

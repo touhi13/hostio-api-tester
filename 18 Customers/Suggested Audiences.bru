@@ -1,0 +1,26 @@
+meta {
+  name: Suggested Audiences
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/campaigns/segments
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  campaigns.manage. Five ready-made audiences (lapsed_regulars, regulars,
+  vip, new_guests, everyone) with their segment and reach now. Rules on
+  visits, not AI. New filters: segment.max_visits and
+  segment.last_visit_before_days. Guide v106 section 142.1.
+}
