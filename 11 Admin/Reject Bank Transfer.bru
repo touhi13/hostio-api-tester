@@ -1,0 +1,30 @@
+meta {
+  name: Reject Bank Transfer
+  type: http
+  seq: 48
+}
+
+post {
+  url: {{base_url}}/api/v1/admin/offline-payments/{{offline_payment_id}}/reject
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+      "note": "No transfer with this reference arrived."
+  }
+}
+
+docs {
+  note is required (3-255) and shown to the restaurant.
+  Guide v109 section 145.5.
+}

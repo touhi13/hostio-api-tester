@@ -1,0 +1,24 @@
+meta {
+  name: List Bank Transfers (admin)
+  type: http
+  seq: 46
+}
+
+get {
+  url: {{base_url}}/api/v1/admin/offline-payments?status=pending
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+docs {
+  Review queue, newest first; filter by status and restaurant_id.
+  Guide v109 section 145.5.
+}

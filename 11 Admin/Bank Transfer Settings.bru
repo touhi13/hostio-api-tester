@@ -1,0 +1,24 @@
+meta {
+  name: Bank Transfer Settings
+  type: http
+  seq: 49
+}
+
+get {
+  url: {{base_url}}/api/v1/admin/billing/offline-settings
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+docs {
+  The bank details restaurants see; null = bank transfer off.
+  Guide v109 section 145.5.
+}

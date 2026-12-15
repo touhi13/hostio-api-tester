@@ -1,0 +1,33 @@
+meta {
+  name: Report Bank Transfer
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/billing/offline-payments
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "plan_id": "{{plan_id}}",
+      "interval": "year",
+      "reference": "TRF-20261215",
+      "note": null
+  }
+}
+
+docs {
+  Owner. interval month, year or lifetime. The amount is the plan price
+  (never sent). One pending report at a time. Guide v109 section 145.3.
+}

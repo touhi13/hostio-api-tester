@@ -1,0 +1,24 @@
+meta {
+  name: List Bank Transfers
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/billing/offline-payments
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  settings.manage. instructions = the platform bank details (null: bank transfer
+  is off) and the last 20 reports. Guide v109 section 145.3.
+}

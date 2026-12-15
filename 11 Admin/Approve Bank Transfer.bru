@@ -1,0 +1,30 @@
+meta {
+  name: Approve Bank Transfer
+  type: http
+  seq: 47
+}
+
+post {
+  url: {{base_url}}/api/v1/admin/offline-payments/{{offline_payment_id}}/approve
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+      "note": null
+  }
+}
+
+docs {
+  Starts or extends the offline subscription and adds a paid OFF-{id}
+  invoice to the ledger. 422 status when already reviewed. Guide v109 section 145.4.
+}

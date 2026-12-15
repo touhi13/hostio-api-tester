@@ -1,0 +1,24 @@
+meta {
+  name: Withdraw Bank Transfer
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/billing/offline-payments/{{offline_payment_id}}/cancel
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owner. Pending reports only (422 status after review). The seeded
+  report belongs to Spice Route. Guide v109 section 145.3.
+}

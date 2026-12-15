@@ -1,0 +1,30 @@
+meta {
+  name: Update Bank Transfer Settings
+  type: http
+  seq: 50
+}
+
+put {
+  url: {{base_url}}/api/v1/admin/billing/offline-settings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+      "instructions": "Bank transfer to Example Bank\nAccount number: 0000 1111 2222"
+  }
+}
+
+docs {
+  Up to 2000 characters; empty or null turns bank transfer off.
+  Guide v109 section 145.5.
+}
