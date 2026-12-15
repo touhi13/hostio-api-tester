@@ -1,0 +1,21 @@
+meta {
+  name: Public Screen Content
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/api/v1/public/displays/{{display_token}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  No login. Board (preparing and ready numbers) or customer display (the
+  check's lines and totals). Demo tokens: demo-pickup-board,
+  demo-front-counter. Guide v103 section 139.2.
+}

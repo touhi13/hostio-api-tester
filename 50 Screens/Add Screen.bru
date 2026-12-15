@@ -1,0 +1,30 @@
+meta {
+  name: Add Screen
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/displays
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "kind": "order_board",
+      "name": "Pickup counter",
+      "order_types": ["takeaway"]
+  }
+}
+
+docs {
+  settings.manage. kind order_board or customer_display. The answer carries
+  the token once; open the screen at the web app's /display/{token}. 422 kind
+  at 10 screens. Guide v103 section 139.1.
+}

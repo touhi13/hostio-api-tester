@@ -1,0 +1,20 @@
+meta {
+  name: Clear Display
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/displays/{{display_id}}/order
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Every member, clocked in. Guide v103 section 139.1.
+}

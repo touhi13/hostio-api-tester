@@ -1,0 +1,21 @@
+meta {
+  name: New Screen Link
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/displays/{{display_id}}/rotate
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  settings.manage. A new token, shown once; the old link stops at once.
+  Guide v103 section 139.1.
+}

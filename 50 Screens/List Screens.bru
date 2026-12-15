@@ -1,0 +1,21 @@
+meta {
+  name: List Screens
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/displays
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Every member. A till picks its customer display here. Guide v103 section
+  139.1.
+}

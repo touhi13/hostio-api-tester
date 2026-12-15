@@ -1,0 +1,20 @@
+meta {
+  name: Delete Screen
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/displays/{{display_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  settings.manage. Guide v103 section 139.1.
+}
