@@ -1,0 +1,35 @@
+meta {
+  name: Update Referral Settings
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "referral_enabled": true,
+      "referral_reward": 200,
+      "referral_welcome": 100
+  }
+}
+
+docs {
+  Brand settings (customers.manage, set at the main location). Every guest
+  has a referral_code; a new guest gives a friend's code (online order
+  referral_code, or referred_by_code when staff create or edit the
+  guest). The new guest's first completed order credits both wallets once
+  (marketing, Dr 6300 Cr 2400). Guide v137 section 174.
+}
