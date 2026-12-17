@@ -1,0 +1,37 @@
+meta {
+  name: Update Exchange Rates
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/branches/exchange-rates
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "rates": [
+          {"currency": "USD", "rate": 120}
+      ]
+  }
+}
+
+docs {
+  The owner, at the main location: replaces the network's exchange rates.
+  rate = units of the main location's currency for one unit of currency
+  (422 rates for the main currency itself). GET the same path to read
+  them (reports.view). Branches may sell in their own currency (Create
+  Branch takes currency); menu and catalog sync convert prices with these
+  rates (422 currency without one), and the network overview and report
+  total in the main currency (missing_rates). Guide v140 section 177.
+}
