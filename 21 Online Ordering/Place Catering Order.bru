@@ -1,0 +1,48 @@
+meta {
+  name: Place Catering Order
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "type": "takeaway",
+      "guest_name": "Rahim Textiles office",
+      "phone": "+15559870002",
+      "catering": true,
+      "catering_guests": 40,
+      "scheduled_for": "2026-08-08 13:00:00",
+      "notes": "Staff lunch, please pack in trays",
+      "items": [
+          {
+              "menu_item_id": "{{menu_item_id}}",
+              "quantity": 40
+          }
+      ]
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.data && res.body.data.id) {
+    bru.setEnvVar("catering_order_id", res.body.data.id);
+  }
+}
+
+docs {
+  A catering order: catering on (restaurant.catering in the public menu),
+  scheduled_for at least catering_min_notice_hours ahead (up to 60 days),
+  items at least catering_min_order. It waits for staff (acceptance_status
+  pending, no payment yet): Accept Catering Order sets deposit_due, which
+  online payments take first; Reject cancels it. Nothing paid towards the
+  deposit at release time: cancelled. Guide v133 section 170.
+}

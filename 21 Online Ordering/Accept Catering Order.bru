@@ -1,0 +1,32 @@
+meta {
+  name: Accept Catering Order
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders/{{catering_order_id}}/catering/accept
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "deposit_percent": 50
+  }
+}
+
+docs {
+  Staff who may cancel orders. deposit_percent (optional, 0-100) overrides
+  catering_deposit_percent; deposit_due = total x percent (null when 0).
+  Reject: POST .../orders/{id}/catering/reject {note?} cancels the order.
+  A second decision is 422. Guide v133 section 170.3.
+}
