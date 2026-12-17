@@ -1,0 +1,42 @@
+meta {
+  name: Create Private Area Reservation
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/reservations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "guest_name": "Karim & Co. office dinner",
+      "phone": "+15555550912",
+      "party_size": 16,
+      "reserved_at": "2026-08-05 19:30:00",
+      "area_id": {{area_id}},
+      "deposit_amount": 5000,
+      "deposit_pay_by": "2026-08-03 18:00:00",
+      "notes": "Private: the whole area"
+  }
+}
+
+docs {
+  A private booking of a whole area: every active table of area_id becomes
+  the booking's (table_ids). deposit_amount and deposit_pay_by (optional,
+  any staff booking) ask for a deposit or minimum spend: the booking is
+  pending_deposit until paid; deposit_tracking_token is the guest's pay
+  link (public/orders/{token}); it lapses unpaid at the pay-by time.
+  max_party_size is per table. The floor map marks the area with
+  private_booking. Guide v129 section 166.
+}
