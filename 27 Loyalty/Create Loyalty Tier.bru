@@ -1,0 +1,36 @@
+meta {
+  name: Create Loyalty Tier
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/loyalty/tiers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "name": "Gold",
+      "min_spend": 8000,
+      "earn_multiplier": 1.5
+  }
+}
+
+docs {
+  customers.manage, loyalty plan. Tiers are set at the main location and
+  shared by its branches (422 tier at a branch). A guest's tier is the
+  highest their completed orders in the last 12 months reach; it
+  multiplies the points each order earns. GET .../loyalty/tiers lists them
+  with guests_count; PUT and DELETE .../loyalty/tiers/{id}. Customers and
+  the guest lookup carry loyalty_tier and tier_spend. Guide v135 section 172.
+}
