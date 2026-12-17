@@ -1,0 +1,34 @@
+meta {
+  name: Create Order Takeaway For Later
+  type: http
+  seq: 41
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "type": "takeaway",
+      "guest_name": "Phone order",
+      "scheduled_for": "2026-08-06 12:30:00"
+  }
+}
+
+docs {
+  A phone order for later: held until scheduled_order_prep_minutes before
+  scheduled_for, then sent to the kitchen (orders:fire-scheduled). Add
+  its lines as usual. Same time rules as online (422 scheduled_for).
+  Guide v132 section 169.
+}

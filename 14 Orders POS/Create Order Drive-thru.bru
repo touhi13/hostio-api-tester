@@ -1,0 +1,35 @@
+meta {
+  name: Create Order Drive-thru
+  type: http
+  seq: 40
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "type": "takeaway",
+      "drive_thru": true,
+      "vehicle": "White Axio, DHA-GA 11-2045"
+  }
+}
+
+docs {
+  A drive-thru order (drive_thru_enabled): a takeaway for now with the car
+  to hand it to; priced, paid and completed like any takeaway. 422
+  drive_thru when the setting is off, the type is not takeaway, or with
+  scheduled_for. List them with List Orders ?drive_thru=1; the sales
+  report shows a Drive-thru channel. Guide v134 section 171.
+}
