@@ -20,7 +20,10 @@ body:json {
       "phone": "+15550001111",
       "email": "wanda@example.com",
       "party_size": 4,
-      "reserved_at": "2026-08-05 19:00:00"
+      "reserved_at": "2026-08-05 19:00:00",
+      "items": [
+          {"menu_item_id": {{menu_item_id}}, "quantity": 2, "notes": "Mild please"}
+      ]
   }
 }
 
@@ -30,4 +33,12 @@ docs {
   reservation_deposit_min_party guests a deposit is asked: the answer has
   deposit {amount, pay_by, tracking_token}; pay it through
   public/orders/{tracking_token}/pay. Guide v125 section 162.2.
+
+  items (optional, up to 30) is food chosen with the booking, the same
+  lines as an online order (variant_id, modifier_ids, combo_choices for
+  platters, notes). Each dish must be served at the booking time and the
+  plan must include online ordering (else 422 items). The answer has
+  preorder_total; with reservation_preorder_prepay the food (or the
+  deposit, whichever is more) is paid up front. The food goes to the
+  kitchen when the guests are seated. Guide v126 section 163.
 }
