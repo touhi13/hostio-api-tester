@@ -23,7 +23,8 @@ body:json {
       "reserved_at": "2026-08-05 19:00:00",
       "items": [
           {"menu_item_id": {{menu_item_id}}, "quantity": 2, "notes": "Mild please"}
-      ]
+      ],
+      "coupon_code": null
   }
 }
 
@@ -41,4 +42,10 @@ docs {
   preorder_total; with reservation_preorder_prepay the food (or the
   deposit, whichever is more) is paid up front. The food goes to the
   kitchen when the guests are seated. Guide v126 section 163.
+
+  coupon_code (optional, with items) applies a coupon to the booked food;
+  every refusal reads the same (422 coupon_code). Booking offers
+  (reservations_only promotions) price the food too. The public menu's
+  restaurant.online_ordering says whether food can be booked. Guide v127
+  section 164.
 }
