@@ -1,0 +1,24 @@
+meta {
+  name: Delete Payout
+  type: http
+  seq: 27
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/payouts/{{delivery_payout_id}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Removes a draft payout; a posted one answers 422 payout. Guide v122
+  section 159.5.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Post Payout
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/payouts/{{delivery_payout_id}}/post
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Matches the lines again and posts the payout (Dr Bank, Cr Due from
+  delivery apps, the difference to commission and fees). 422 lines while a
+  line is open_order or duplicate. Guide v122 section 159.5.
+}

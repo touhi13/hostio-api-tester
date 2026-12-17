@@ -1,0 +1,24 @@
+meta {
+  name: Owed Orders
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/owed
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The app's completed orders no posted payout settles yet, oldest first.
+  accounting.manage. Guide v122 section 159.3.
+}

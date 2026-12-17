@@ -1,0 +1,38 @@
+meta {
+  name: Import Payout
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/payouts
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "paid_on": "2026-12-17",
+      "reference": "PAYOUT-2043",
+      "lines": [
+          { "external_order_id": "DA-58103", "gross": 840, "commission": 168, "net": 672 },
+          { "external_order_id": null, "net": -25 }
+      ]
+  }
+}
+
+docs {
+  Imports a payout as a draft, each line matched to the app's orders.
+  Send a CSV as multipart "file" instead of "lines" (headers: order id,
+  gross, commission, net, in any order). 422 reference when already
+  imported, file when the CSV lacks the order id or net column. Guide v122
+  section 159.4.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Show Payout
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/payouts/{{delivery_payout_id}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A payout with its lines (status, note, owed). Guide v122 section 159.4.
+}
