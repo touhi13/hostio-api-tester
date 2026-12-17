@@ -1,0 +1,30 @@
+meta {
+  name: List Categories by Brand
+  type: http
+  seq: 38
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/categories?brand_id={{brand_id}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  brand_id: {{brand_id}}
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The brand switcher: brand_id=<id> lists one brand's categories, brand_id=none
+  the location's own. Menu items and orders take the same filter. A category
+  joins a brand with brand_id on Create/Update Category.
+  Guide v144 section 181.2.
+}

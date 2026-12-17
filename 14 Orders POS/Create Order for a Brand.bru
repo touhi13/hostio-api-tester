@@ -1,0 +1,33 @@
+meta {
+  name: Create Order for a Brand
+  type: http
+  seq: 50
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/orders
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "type": "takeaway",
+      "brand_id": "{{brand_id}}"
+  }
+}
+
+docs {
+  A phone or counter order for a virtual brand (an active brand of the
+  location, else 422 brand_id). Orders and kitchen tickets carry brand
+  {id, name}; GET orders takes ?brand_id=<id> or none.
+  Guide v144 section 181.3.
+}

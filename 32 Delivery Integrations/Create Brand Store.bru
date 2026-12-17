@@ -1,0 +1,32 @@
+meta {
+  name: Create Brand Store
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "provider": "generic",
+      "brand_id": "{{brand_id}}",
+      "callback_url": "https://aggregator.example/hostio-status"
+  }
+}
+
+docs {
+  A virtual brand's own store on a delivery app: one per app for the location
+  and one per app for each brand. Its webhook_url ends in /{brand id}; the
+  app posts orders there, signed with this store's webhook_secret. Menu push
+  and item matching use only the brand's dishes.
+  Guide v144 section 181.5.
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Update Brand
+  type: http
+  seq: 37
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/brands/{{brand_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "tagline": "Kacchi and borhani, delivered",
+      "is_active": true
+  }
+}
+
+docs {
+  menu.manage. is_active false switches the brand off: no storefront, no new
+  orders, gone from the POS bootstrap. There is no delete.
+  Guide v144 section 181.1.
+}

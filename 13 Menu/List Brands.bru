@@ -1,0 +1,26 @@
+meta {
+  name: List Brands
+  type: http
+  seq: 35
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/brands
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Virtual brands cooked at this location (cloud kitchen): any member.
+  Each has its slug, landing_url (its guest storefront), colour, logo_url,
+  banner_url and categories_count. Demo: Burger Lab at the Golden Spoon.
+  Guide v144 section 181.1.
+}

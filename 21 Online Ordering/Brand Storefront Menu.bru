@@ -1,0 +1,23 @@
+meta {
+  name: Brand Storefront Menu
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{base_url}}/api/v1/public/menu/{{brand_slug}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  A virtual brand's guest storefront, by its slug (demo: burger-lab).
+  Only the brand's menu; restaurant.brand is {id, name, slug, kitchen};
+  theme and logo are the brand's; table_qr_ordering is false. Orders go to
+  POST public/restaurants/burger-lab/orders (takeaway or delivery; a dish off
+  the brand's menu is 422 items). Guide v144 section 181.4.
+}

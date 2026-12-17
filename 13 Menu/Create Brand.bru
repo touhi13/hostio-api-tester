@@ -1,0 +1,41 @@
+meta {
+  name: Create Brand
+  type: http
+  seq: 36
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/brands
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "name": "Biryani Box",
+      "tagline": "Kacchi from the Golden Spoon kitchen",
+      "brand_color": "#B45309"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.data && res.body.data.id) {
+    bru.setEnvVar("brand_id", res.body.data.id);
+    bru.setEnvVar("brand_slug", res.body.data.slug);
+  }
+}
+
+docs {
+  menu.manage. The slug comes from the name and never repeats a location's
+  or another brand's. 422 name if the location already has the brand.
+  Logo and banner: Attachments / Upload with attachable_type brand and
+  collection logo or banner. Guide v144 section 181.1.
+}
