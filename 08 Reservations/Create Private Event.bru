@@ -1,0 +1,42 @@
+meta {
+  name: Create Private Event
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/reservations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "guest_name": "Hasan and Nusrat wedding reception",
+      "phone": "+15555550345",
+      "party_size": 80,
+      "reserved_at": "2026-08-10 18:00:00",
+      "ends_at": "2026-08-10 23:00:00",
+      "whole_restaurant": true,
+      "notes": "Private event: the whole restaurant"
+  }
+}
+
+docs {
+  A private event books the whole restaurant until ends_at (required,
+  within 24 hours; any booking may carry ends_at). It takes every active
+  table and needs a free slot (422 reserved_at when other bookings
+  overlap); while it stands no other booking can fall inside it. While a
+  confirmed event runs, takeaway, delivery, the kiosk and the delivery
+  apps' store close (reason private_event); its tables keep ordering.
+  The public menu lists private_events, the floor map private_event.
+  Guide v130 section 167.
+}
