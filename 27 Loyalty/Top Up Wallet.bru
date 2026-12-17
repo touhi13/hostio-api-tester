@@ -1,0 +1,35 @@
+meta {
+  name: Top Up Wallet
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/customers/{{customer_id}}/wallet/top-up
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "amount": 1000,
+      "method": "cash"
+  }
+}
+
+docs {
+  A guest's wallet (store credit, loyalty plan): money paid now with cash,
+  card or mobile (gift_cards.manage, clocked in). GET .../wallet gives the
+  balance and movements. Orders take payment method wallet (from the
+  order guest's wallet) and refunds can use method wallet. Booked as the
+  gift card liability; never shown in the gift card list. Guide v136
+  section 173.
+}
