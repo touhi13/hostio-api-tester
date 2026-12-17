@@ -21,4 +21,8 @@ auth:bearer {
 docs {
   Deletes the attachment row and removes the stored file from disk.
   Only attachments belonging to the current restaurant can be deleted.
+
+  The storefront banner: its id is banner_id on GET /restaurants/{id}
+  (null without one); after deleting it banner_url is null. Guide v131
+  section 168.
 }
