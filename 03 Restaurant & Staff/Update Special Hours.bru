@@ -1,0 +1,31 @@
+meta {
+  name: Update Special Hours
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/special-hours/{{special_hour_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "date": "2027-03-26",
+      "is_closed": true,
+      "note": "Closed for the holiday"
+  }
+}
+
+docs {
+  Same body as Add Special Hours. settings.manage. Guide v124 section 161.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: List Special Hours
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/special-hours
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Upcoming special dates (holidays, short days); add ?past=1 for the past
+  ones, newest first. Every member. Guide v124 section 161.
+}

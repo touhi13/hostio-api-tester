@@ -1,0 +1,24 @@
+meta {
+  name: Delete Special Hours
+  type: http
+  seq: 20
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/special-hours/{{special_hour_id}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Removes a special date; the weekly hours apply again. settings.manage.
+  Guide v124 section 161.
+}

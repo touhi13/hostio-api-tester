@@ -1,0 +1,35 @@
+meta {
+  name: Add Special Hours
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/special-hours
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "date": "2027-03-26",
+      "is_closed": false,
+      "opens_at": "16:00",
+      "closes_at": "23:00",
+      "note": "Holiday: evening only"
+  }
+}
+
+docs {
+  A date's own hours: is_closed true (no times), or opens_at and closes_at
+  (closing before opening runs past midnight). 422 date for a past or
+  taken date. settings.manage. Guide v124 section 161.
+}
