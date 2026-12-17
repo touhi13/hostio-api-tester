@@ -1,0 +1,41 @@
+meta {
+  name: Place Online Order (for later)
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "type": "takeaway",
+      "guest_name": "Nadia K.",
+      "phone": "+15559870001",
+      "scheduled_for": "2026-08-06 13:00:00",
+      "notes": "Office lunch, pick up at 13:00",
+      "items": [
+          {
+              "menu_item_id": "{{menu_item_id}}",
+              "quantity": 3
+          }
+      ]
+  }
+}
+
+docs {
+  An order for later (takeaway or delivery): scheduled_for must be at
+  least scheduled_order_prep_minutes away, within scheduled_order_days,
+  when the restaurant is open (no private event) and with every dish
+  served then (422 scheduled_for / items). It may be placed while the
+  restaurant is closed. The order waits on hold and orders:fire-scheduled
+  sends it to the kitchen its prep time before. The public menu's
+  restaurant.scheduled_orders says whether it is on. Guide v132 section 169.
+}
