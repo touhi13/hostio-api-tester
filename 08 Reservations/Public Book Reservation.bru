@@ -26,5 +26,8 @@ body:json {
 
 docs {
   Guest-facing booking. Validated against the restaurant's operating hours
-  and a future slot; the restaurant is notified to confirm.
+  (special dates too) and a future slot; the restaurant is notified. From
+  reservation_deposit_min_party guests a deposit is asked: the answer has
+  deposit {amount, pay_by, tracking_token}; pay it through
+  public/orders/{tracking_token}/pay. Guide v125 section 162.2.
 }
