@@ -23,3 +23,11 @@ body:json {
       "table_id": "{{table_id}}"
   }
 }
+
+docs {
+  Seats the booking. With no body it is seated on all its tables
+  (table_ids). table_ids (main first) seats on exactly those tables;
+  table_id alone seats there, plus the booking's other tables when it is
+  one of them. Joined tables get a session with party_size 0 and
+  main_session_id. Guide v128 section 165.2.
+}

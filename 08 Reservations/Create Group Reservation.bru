@@ -1,0 +1,39 @@
+meta {
+  name: Create Group Reservation
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/reservations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "guest_name": "Rahman family",
+      "phone": "+15555550789",
+      "party_size": 10,
+      "reserved_at": "2026-08-01 19:00:00",
+      "table_ids": [{{table_id}}, {{table_id_2}}],
+      "notes": "Two tables pushed together"
+  }
+}
+
+docs {
+  A large party on joined tables: table_ids lists the main table first,
+  then the tables joined to it (up to 20). Every table is held in the hold
+  window and none can be booked twice at that time (422 table_id). The
+  answer has table_ids. Seat it with Seat Reservation and no body to seat
+  on all its tables; orders at a joined table go on the main table's check.
+  Guide v128 section 165.
+}
