@@ -1,0 +1,39 @@
+meta {
+  name: Register POS Device
+  type: http
+  seq: 30
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/devices/register
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+  X-Device-Id: demo-bar-tablet
+}
+
+body:json {
+  {
+      "device_uid": "demo-bar-tablet",
+      "name": "Bar tablet",
+      "platform": "android",
+      "app_version": "1.0.0"
+  }
+}
+
+docs {
+  The app registers its device (any member) with its bearer token and
+  then sends X-Device-Id on every request. A device placed at a till
+  (PUT .../devices/{id} {register_id}, register.manage) uses that till's
+  open shift for payments and cash; X-Register-Id names a till directly.
+  Switching a device off (revoked: true) deletes its sign-in token and
+  refuses it (403 errors.device). Tills: GET/POST/PUT .../registers.
+  Guides v142 section 179, v143 section 180.
+}
