@@ -1,0 +1,15 @@
+meta {
+  name: Open Private File
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{private_file_url}}
+  body: none
+  auth: none
+}
+
+docs {
+  A private upload (receipt, document, staff or stock photo) opens only through the signed link in its url / avatar_url: copy that link from an upload or list answer into the private_file_url variable. No token needed; a changed or expired link (1-2 hours) is 403. Menu photos and storefront branding keep their public /storage/ address. Guide v158 section 197.
+}
