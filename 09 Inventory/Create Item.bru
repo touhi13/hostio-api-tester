@@ -20,16 +20,17 @@ auth:bearer {
 
 body:json {
   {
-      "name": "Basil",
-      "unit": "lbs",
+      "name": "Saffron",
+      "unit": "g",
       "inventory_category_id": "{{category_id}}",
       "storage_location_id": "{{storage_id}}",
       "supplier_id": "{{supplier_id}}",
       "stock_qty": 10,
       "ideal_qty": 20,
-      "unit_price": 2.5,
-      "case_price": 28,
-      "units_per_case": 12
+      "unit_price": 0.4375,
+      "case_price": 437.5,
+      "units_per_case": 1000,
+      "purchase_unit": "kg"
   }
 }
 
@@ -37,4 +38,10 @@ script:post-response {
   if (res.status === 201 && res.body.data && res.body.data.id) {
     bru.setEnvVar("item_id", res.body.data.id);
   }
+}
+
+docs {
+  Stocked and used in g, bought by the kg: purchase_unit names what it is
+  bought in and units_per_case how many stock units make one. unit_price keeps
+  four places (per gram). Guide v145 section 184.
 }
