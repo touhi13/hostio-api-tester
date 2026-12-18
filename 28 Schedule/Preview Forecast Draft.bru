@@ -1,0 +1,25 @@
+meta {
+  name: Preview Forecast Draft
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/forecast-draft?week_start=2027-01-04&replace_drafts=0
+  body: none
+  auth: none
+}
+
+params:query {
+  week_start: 2027-01-04
+  replace_drafts: 0
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  A week drafted from the sales forecast, nothing saved (guide v153 section 192.1). week_start is the restaurant's local date: today at the earliest, at most 8 weeks ahead. Sales need reports.view; rates and costs need staff.manage or payroll.manage (v154 section 193).
+}

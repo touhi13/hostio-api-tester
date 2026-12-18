@@ -1,0 +1,27 @@
+meta {
+  name: Add Forecast Draft
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/forecast-draft
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "week_start": "2027-01-04",
+      "replace_drafts": false
+  }
+}
+
+docs {
+  Adds the drafted week as unpublished shifts (source "forecast"); publish them with Publish (guide v153 section 192.2). replace_drafts removes the week's unedited drafts first.
+}
