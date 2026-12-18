@@ -1,0 +1,20 @@
+meta {
+  name: Invoice Scan
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/receiving/invoice-scans/{{invoice_scan_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  What was read, the matched order, candidates and the prefill (agreed costs and price_changed only with purchasing.manage). Guide v157 section 196.2.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Invoice Scan Order
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/receiving/invoice-scans/{{invoice_scan_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+      "purchase_order_id": {{po_id}}
+  }
+}
+
+docs {
+  Point the scan at another open purchase order, or null for none. Guide v157 section 196.3.
+}

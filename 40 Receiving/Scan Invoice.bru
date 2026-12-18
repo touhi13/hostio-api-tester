@@ -1,0 +1,25 @@
+meta {
+  name: Scan Invoice
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/receiving/invoice-scans
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:multipart-form {
+  file: @file()
+  purchase_order_id: {{po_id}}
+}
+
+docs {
+  Pick a photo or PDF of a supplier invoice (jpg, png, webp, pdf, up to 10 MB). AI reads it (one AI request) and matches it to the open purchase order; the answer has the prefill for the receiving sheet. 422 ai when AI cannot run. Guide v157 section 196.1. Put the returned id in invoice_scan_id.
+}

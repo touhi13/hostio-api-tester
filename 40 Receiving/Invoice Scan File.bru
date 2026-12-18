@@ -1,0 +1,19 @@
+meta {
+  name: Invoice Scan File
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/receiving/invoice-scans/{{invoice_scan_id}}/file
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  The stored photo or PDF (private, not cached). Guide v157 section 196.4.
+}
