@@ -1,0 +1,29 @@
+meta {
+  name: Update General Settings
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/general
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "api_reference": true
+  }
+}
+
+docs {
+  api_reference: the public API reference at /docs/api (guide v162 section 201.1). false answers 404 there. Other general fields: app_name, default_currency, default_locale.
+}

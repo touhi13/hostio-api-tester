@@ -1,0 +1,28 @@
+meta {
+  name: List Feature Flags
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{base_url}}/api/v1/platform-settings/feature-flags
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~q: golden
+  ~per_page: 25
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Install owner only (plan #65, guide v162 section 201.2). Every restaurant with its per-restaurant flags; data.flags says what each flag does.
+}

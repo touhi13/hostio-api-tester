@@ -1,0 +1,31 @@
+meta {
+  name: Update Feature Flags
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/feature-flags/{{restaurant_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "flags": {
+      "delivery-integrations": true
+    }
+  }
+}
+
+docs {
+  Install owner only (guide v162 section 201.3). Keys: online-prepay, campaigns, card-terminals, delivery-integrations. Each change is audit-logged as feature_flag.changed.
+}
