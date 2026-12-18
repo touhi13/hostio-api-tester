@@ -1,0 +1,20 @@
+meta {
+  name: Acknowledge Alert
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/alerts/{{alert_id}}/acknowledge
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Mark an alert as seen (guide v160 section 199.3). Seeing it again changes nothing.
+}

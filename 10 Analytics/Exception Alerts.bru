@@ -1,0 +1,24 @@
+meta {
+  name: Exception Alerts
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/alerts?status=open
+  body: none
+  auth: none
+}
+
+params:query {
+  status: open
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Unusual voids, refunds, discounts and dish margins (guide v160 section 199). status open (default), acknowledged or all; kind void_spike, staff_voids, discount_spike or margin_drop. data.open_count counts the unseen ones. reports.view and the analytics plan.
+}
