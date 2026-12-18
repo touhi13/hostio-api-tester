@@ -4,8 +4,8 @@ meta {
   seq: 11
 }
 
-delete {
-  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/key
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/key/remove
   body: json
   auth: bearer
 }
@@ -26,5 +26,6 @@ body:json {
 
 docs {
   Removes the restaurant's own key; AI goes back to the install's, if on.
-  Guide v149 section 188.
+  The password goes in the body only (in the address: 422). Guide v150
+  section 189.
 }
