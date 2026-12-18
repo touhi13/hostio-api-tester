@@ -1,0 +1,25 @@
+meta {
+  name: Create Backup
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/v1/system/backups
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  202: a backup of the database and the uploaded files starts on the queue;
+  poll List Backups until status.running is false. 422 errors.backup while
+  one runs; 403 on the demo server; 6 a minute. Guide v146 section 185.1.
+}

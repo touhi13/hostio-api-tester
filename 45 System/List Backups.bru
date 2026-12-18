@@ -1,0 +1,32 @@
+meta {
+  name: List Backups
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/system/backups
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.backups && res.body.data.backups.length) {
+    bru.setEnvVar("backup_name", res.body.data.backups[0].name);
+  }
+}
+
+docs {
+  The install's owner. Backups newest first {name, size, created_at,
+  includes_files}, status {running, last_error, zip_available} and the
+  schedule {frequency, keep, include_files} (platform settings group
+  backups). Guide v146 section 185.
+}

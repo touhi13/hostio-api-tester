@@ -1,0 +1,24 @@
+meta {
+  name: Delete Backup
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{base_url}}/api/v1/system/backups/{{backup_name}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Deletes one backup; answers the remaining backups. 404 for an unknown name.
+  Guide v146 section 185.1.
+}

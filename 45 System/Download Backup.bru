@@ -1,0 +1,31 @@
+meta {
+  name: Download Backup
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/system/backups/{{backup_name}}/download
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "password": "password"
+  }
+}
+
+docs {
+  The backup file (zip: database.sql, files/, RESTORE.txt). The owner's
+  password is asked again: 422 errors.password when wrong; 404 for an
+  unknown name; 10 a minute. Run List Backups first. Guide v146 section 185.1.
+}
