@@ -1,0 +1,25 @@
+meta {
+  name: Cross-sell Suggestions
+  type: http
+  seq: 39
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/suggestions?items[]={{menu_item_id}}&limit=3
+  body: none
+  auth: none
+}
+
+params:query {
+  items[]: {{menu_item_id}}
+  limit: 3
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  What to offer next to the order so far, at the till (guide v156 section 195.2). items[] are the menu item ids on the order (a combo by its own id); reason often_with (with with_menu_item_id and share) or popular_now. Any member may call it.
+}

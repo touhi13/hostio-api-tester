@@ -1,0 +1,24 @@
+meta {
+  name: Guest Cross-sell Suggestions
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{base_url}}/api/v1/public/menu/{{restaurant_slug}}/suggestions?items[]={{menu_item_id}}&limit=3
+  body: none
+  auth: none
+}
+
+params:query {
+  items[]: {{menu_item_id}}
+  limit: 3
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Suggestions for the guest cart, the table QR menu and kiosks (guide v156 section 195.3). Same answer as the till without share; at=<ISO instant> for an order for later; empty when the restaurant turned cross_sell_enabled off. Add the dish with from_suggestion: true on its item.
+}
