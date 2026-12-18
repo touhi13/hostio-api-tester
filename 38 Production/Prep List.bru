@@ -1,0 +1,30 @@
+meta {
+  name: Prep List
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/production/prep-list
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~date: 2027-01-05
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The day's prep list from the sales forecast (plan #70, guide v161 §200). date = YYYY-MM-DD from today to 13 days ahead; default tomorrow.
+  Each dish: expected, forecast, ordered (booking checks and orders for later), ready, to_prep and to_prep_quantity for cooked-ahead dishes.
+  Send a row to the production board with Request Production: menu_item_id and quantity = to_prep_quantity.
+  sales is null without reports.view and the analytics plan feature.
+}
