@@ -1,0 +1,29 @@
+meta {
+  name: Feedback Themes With AI
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/feedback/ai/summary
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A feedback_summary draft (read-only) of the last 30 days (or from/to):
+  liked, complaints, suggestions with counts, what to fix first. 422
+  errors.from when no comment. Guide v147 section 186.4.
+}

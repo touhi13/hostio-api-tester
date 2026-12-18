@@ -1,0 +1,33 @@
+meta {
+  name: Reply to Guest Feedback
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/feedback/{{feedback_id}}/reply
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "message": "We are sorry your biryani arrived cold. Thank you for telling us; the kitchen is on it.",
+      "coupon": {"type": "percent", "value": 20, "expires_in_days": 30}
+  }
+}
+
+docs {
+  Once per answer, by email (else SMS). coupon (needs campaigns.manage) is the
+  guest's own one-time code, shown in full only in this answer; it works on
+  that guest's checks only. 422 errors.feedback when not answered, already
+  answered or no contact. Guide v147 section 186.3.
+}

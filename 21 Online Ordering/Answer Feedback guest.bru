@@ -1,0 +1,28 @@
+meta {
+  name: Answer Feedback (guest)
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/api/v1/public/feedback/{{feedback_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "rating": 4,
+      "comment": "Lovely food, the wait was a bit long."
+  }
+}
+
+docs {
+  One answer while open (30 days): rating 1-5, comment up to 1000. 422
+  errors.feedback when expired or answered; a rating of 2 or less notifies
+  the managers. Guide v147 section 186.2.
+}

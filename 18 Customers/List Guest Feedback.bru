@@ -1,0 +1,36 @@
+meta {
+  name: List Guest Feedback
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/feedback?with_comment=1
+  body: none
+  auth: bearer
+}
+
+params:query {
+  with_comment: 1
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data && res.body.data.items && res.body.data.items.length) {
+    bru.setEnvVar("feedback_id", res.body.data.items[0].id);
+  }
+}
+
+docs {
+  customers.manage and CRM. Guests' answers newest first (rating, comment,
+  reply, masked recovery code) and summary {answered, average, by_rating,
+  asked, response_rate}. Filters: rating, with_comment, from, to.
+  Guide v147 section 186.3.
+}

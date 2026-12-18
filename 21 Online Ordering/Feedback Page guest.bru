@@ -1,0 +1,21 @@
+meta {
+  name: Feedback Page (guest)
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{base_url}}/api/v1/public/feedback/{{feedback_token}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  The guest's feedback page: restaurant look, the order, open, rating,
+  comment. The token is in Track Order guest (data.feedback.token) once the
+  order is completed. Guide v147 section 186.2.
+}

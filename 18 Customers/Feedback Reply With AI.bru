@@ -1,0 +1,31 @@
+meta {
+  name: Feedback Reply With AI
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/feedback/{{feedback_id}}/ai/reply
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "coupon": {"type": "percent", "value": 20}
+  }
+}
+
+docs {
+  customers.manage, CRM and ai_assistant. 202 with a feedback_reply draft
+  (read-only), worded afresh on every request; poll GET ai/drafts/{id}, put
+  its text in the reply. Guide v147 section 186.4.
+}
