@@ -1,0 +1,30 @@
+meta {
+  name: Remove Own AI Key
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/key
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "password": "password"
+  }
+}
+
+docs {
+  Removes the restaurant's own key; AI goes back to the install's, if on.
+  Guide v149 section 188.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Get Own AI Key
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/key
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  settings.manage. The restaurant's own AI key: provider, model, last 4,
+  checked at, set_here (false on a branch: the main location's), and whether
+  the install's AI is on. Guide v149 section 188.
+}

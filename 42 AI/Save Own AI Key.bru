@@ -1,0 +1,35 @@
+meta {
+  name: Save Own AI Key
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/ai/key
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "provider": "openai",
+      "api_key": "sk-your-own-key",
+      "model": null,
+      "password": "password"
+  }
+}
+
+docs {
+  Checked with the provider first (422 errors.api_key in plain words), then
+  saved encrypted; the password is asked again. openai, anthropic, gemini or
+  openrouter. Main location only. Its requests do not count against the
+  plan's cap. Guide v149 section 188.
+}
