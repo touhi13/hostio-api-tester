@@ -1,0 +1,35 @@
+meta {
+  name: Update ZATCA Settings
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/zatca
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "environment": "sandbox",
+    "crn": "1010010000",
+    "street": "Prince Sultan",
+    "building_number": "2322",
+    "district": "Al-Murabba",
+    "city": "Riyadh",
+    "postal_code": "23333"
+  }
+}
+
+docs {
+  environment: simulation or production (sandbox for developers). Changing it on an onboarded unit starts over.
+}

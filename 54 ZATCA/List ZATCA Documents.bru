@@ -1,0 +1,23 @@
+meta {
+  name: List ZATCA Documents
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/zatca/documents?status=
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Invoices and credit notes with ZATCA's answer: pending, reported, warning, rejected, failed.
+}

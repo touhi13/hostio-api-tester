@@ -1,0 +1,23 @@
+meta {
+  name: Get ZATCA Settings
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/zatca
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Unit status (new, active, failed with last_error), national address, document counts. Secrets are never returned.
+}

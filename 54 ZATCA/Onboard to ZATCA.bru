@@ -1,0 +1,29 @@
+meta {
+  name: Onboard to ZATCA
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/zatca/onboard
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "otp": "123345"
+  }
+}
+
+docs {
+  One-time password from the FATOORA portal of the chosen environment (sandbox: 123345). Runs CSR, compliance certificate, three compliance checks and the production certificate (~15 s).
+}

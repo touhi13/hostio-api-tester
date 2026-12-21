@@ -1,0 +1,23 @@
+meta {
+  name: Retry ZATCA Document
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/zatca/documents/{{zatca_document_id}}/retry
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only a failed document (ZATCA unreachable) is sent again.
+}
