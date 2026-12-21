@@ -1,0 +1,24 @@
+meta {
+  name: Link Store Sign-in
+  type: http
+  seq: 32
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/authorize
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Uber Eats: the app's sign-in address (15 minutes). After the sign-in the browser comes back to the web app with
+  provision=stores and a provision_token (guide v170 section 210.2).
+}

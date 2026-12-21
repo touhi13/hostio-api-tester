@@ -1,0 +1,19 @@
+meta {
+  name: List Signed-in Stores
+  type: http
+  seq: 33
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/stores?provision_token={{provision_token}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}

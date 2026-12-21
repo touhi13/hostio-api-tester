@@ -1,0 +1,37 @@
+meta {
+  name: Uber Eats Webhook
+  type: http
+  seq: 35
+}
+
+post {
+  url: {{base_url}}/api/v1/public/webhooks/uber-eats
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "event_type": "orders.cancel",
+    "event_id": "evt-demo",
+    "event_time": 1767225600,
+    "meta": {"resource_id": "the-uber-order-id", "status": "pos", "user_id": "{{uber_store_id}}"}
+  }
+}
+
+script:pre-request {
+  // X-Uber-Signature: lowercase hex HMAC-SHA256 of the raw body with the app's client secret.
+  const crypto = require('crypto');
+  const raw = JSON.stringify(req.getBody());
+  req.setBody(raw);
+  req.setHeader('X-Uber-Signature', crypto.createHmac('sha256', bru.getEnvVar('uber_client_secret') || 'uber-secret').update(raw).digest('hex'));
+}
+
+docs {
+  Uber Eats events for every store (guide v170 section 210). orders.notification makes Hostio read the order from Uber.
+}

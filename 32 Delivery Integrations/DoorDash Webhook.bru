@@ -1,0 +1,36 @@
+meta {
+  name: DoorDash Webhook
+  type: http
+  seq: 36
+}
+
+post {
+  url: {{base_url}}/api/v1/public/webhooks/doordash
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: {{doordash_webhook_authorization}}
+}
+
+body:json {
+  {
+    "event": {"type": "OrderCreate", "status": "NEW"},
+    "order": {
+      "id": "dd-demo-1",
+      "delivery_short_code": "X7Q2",
+      "is_pickup": false,
+      "consumer": {"first_name": "Delivery", "last_name": "guest", "phone": "+18559731040"},
+      "store": {"merchant_supplied_id": "{{doordash_location_id}}", "provider_type": "your_provider_type"},
+      "categories": [{"merchant_supplied_id": "cat-1", "items": [{"merchant_supplied_id": "DA-101", "quantity": 1, "extras": []}]}]
+    }
+  }
+}
+
+docs {
+  DoorDash orders for every store (guide v170 section 210): the Authorization header set in the DoorDash Developer Portal;
+  the store is the Location ID Hostio made. Answers 202, then Hostio confirms or fails the order.
+}

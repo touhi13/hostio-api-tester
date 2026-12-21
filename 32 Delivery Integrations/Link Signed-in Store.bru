@@ -1,0 +1,26 @@
+meta {
+  name: Link Signed-in Store
+  type: http
+  seq: 34
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/stores
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "store_id": "the-uber-store-id-from-the-list",
+    "provision_token": "{{provision_token}}"
+  }
+}

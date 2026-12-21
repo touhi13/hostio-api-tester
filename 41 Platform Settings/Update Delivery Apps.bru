@@ -1,0 +1,31 @@
+meta {
+  name: Update Delivery Apps
+  type: http
+  seq: 14
+}
+
+put {
+  url: {{base_url}}/api/v1/platform-settings/delivery_apps
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "uber_eats_client_id": "your-uber-client-id",
+    "doordash_provider_type": "your_provider_type"
+  }
+}
+
+docs {
+  Install owner: the delivery apps' own credentials, set once for every restaurant (guide v170 section 210.4).
+  Fields are {provider}_{field}; secrets are write-only. Restaurants then neither see nor set them.
+}
