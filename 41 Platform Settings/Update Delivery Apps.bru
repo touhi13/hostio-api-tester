@@ -21,6 +21,7 @@ auth:bearer {
 body:json {
   {
     "uber_eats_client_id": "your-uber-client-id",
+    "uber_eats_environment": "sandbox",
     "doordash_provider_type": "your_provider_type"
   }
 }
@@ -28,4 +29,5 @@ body:json {
 docs {
   Install owner: the delivery apps' own credentials, set once for every restaurant (guide v170 section 210.4).
   Fields are {provider}_{field}; secrets are write-only. Restaurants then neither see nor set them.
+  uber_eats_environment: sandbox for a Testing app (sandbox-login.uber.com, test-api.uber.com), empty or production for a Production app (guide v173 section 213).
 }
