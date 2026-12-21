@@ -1,0 +1,33 @@
+meta {
+  name: Staff List Chats
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/chats
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~status: open
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data.items && res.body.data.items.length) {
+    bru.setEnvVar("chat_id", res.body.data.items[0].id);
+  }
+}
+
+docs {
+  chat.reply. data.unread = open chats with unread guest lines.
+}

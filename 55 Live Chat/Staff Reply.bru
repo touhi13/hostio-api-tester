@@ -1,0 +1,25 @@
+meta {
+  name: Staff Reply
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/chats/{{chat_id}}/messages
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "message": "Yes, we keep two."
+  }
+}

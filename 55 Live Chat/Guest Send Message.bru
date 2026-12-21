@@ -1,0 +1,21 @@
+meta {
+  name: Guest Send Message
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/public/chats/{{chat_token}}/messages
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "message": "Thanks!"
+  }
+}

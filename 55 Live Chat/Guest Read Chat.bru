@@ -1,0 +1,23 @@
+meta {
+  name: Guest Read Chat
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/v1/public/chats/{{chat_token}}
+  body: none
+  auth: none
+}
+
+params:query {
+  ~since_id: 0
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Last 100 lines; since_id gives only newer ones. Realtime: public channel chat.{token}, event ChatMessageSent.
+}

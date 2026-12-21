@@ -1,0 +1,33 @@
+meta {
+  name: Guest Start Chat
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/chats
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "guest_name": "Sam",
+    "guest_phone": "+15550001234",
+    "message": "Do you have a high chair?"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("chat_token", res.body.data.token);
+  }
+}
+
+docs {
+  Optional tracking_token links the guest's order. 5 chats per 10 minutes per caller.
+}
