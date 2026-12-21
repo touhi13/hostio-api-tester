@@ -1,0 +1,23 @@
+meta {
+  name: Check Booking
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "check-booking", "arguments": {"reserved_at": "2027-01-05 19:30", "party_size": 4}}}
+}
+
+docs {
+  bookable with the deposit (null for none), or the reasons. Nothing is booked.
+}

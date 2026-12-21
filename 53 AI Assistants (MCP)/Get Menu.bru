@@ -1,0 +1,23 @@
+meta {
+  name: Get Menu
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "get-menu", "arguments": {"search": "biryani"}}}
+}
+
+docs {
+  Optional arguments: search, category, language.
+}

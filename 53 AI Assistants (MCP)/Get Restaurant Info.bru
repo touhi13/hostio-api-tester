@@ -1,0 +1,23 @@
+meta {
+  name: Get Restaurant Info
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "get-restaurant-info", "arguments": {}}}
+}
+
+docs {
+  Details, hours, special dates, private events and links in result.structuredContent.
+}

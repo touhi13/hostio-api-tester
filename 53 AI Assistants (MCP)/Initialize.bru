@@ -1,0 +1,23 @@
+meta {
+  name: Initialize
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "bruno", "version": "1"}}}
+}
+
+docs {
+  Handshake for 2025 clients: result.serverInfo.name is the storefront name; result.instructions tell the model how to use the tools.
+}

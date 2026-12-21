@@ -1,0 +1,23 @@
+meta {
+  name: Request Booking
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "request-booking", "arguments": {"guest_name": "Sam Lee", "phone": "+15550001234", "party_size": 4, "reserved_at": "2027-01-05 19:30", "notes": "Birthday"}}}
+}
+
+docs {
+  Books like the public booking page and tells the restaurant. 10 a minute per caller. A refusal comes back with result.isError true.
+}

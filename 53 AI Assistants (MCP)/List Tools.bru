@@ -1,0 +1,23 @@
+meta {
+  name: List Tools
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
+}
+
+docs {
+  get-restaurant-info, get-menu, check-booking, request-booking, get-order-status (a virtual brand has no booking tools).
+}
