@@ -1,0 +1,31 @@
+meta {
+  name: Update Tax and ZATCA Settings
+  type: http
+  seq: 21
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "legal_name": "Golden Spoon Trading Co.",
+    "tax_number": "310122393500003",
+    "zatca_enabled": false
+  }
+}
+
+docs {
+  Tax invoices (plan #51, guide v164 section 203). zatca_enabled true needs a 15-digit VAT number starting and ending with 3 and currency SAR (else 422). A completed order then carries zatca_qr (Base64 TLV) on the order, the receipt and the tracking page.
+}
