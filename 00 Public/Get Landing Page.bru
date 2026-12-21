@@ -1,0 +1,19 @@
+meta {
+  name: Get Landing Page
+  type: http
+  seq: 90
+}
+
+get {
+  url: {{base_url}}/api/v1/landing?locale=en
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  SaaS marketing page words (plan #61): visible sections in order, each in the asked language with fallback.
+}

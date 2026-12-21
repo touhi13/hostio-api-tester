@@ -1,0 +1,23 @@
+meta {
+  name: Get Landing Page
+  type: http
+  seq: 51
+}
+
+get {
+  url: {{base_url}}/api/v1/admin/landing
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+docs {
+  SaaS landing page CMS (plan #61, guide v168 section 208): sections in order with words per language, plus locales, icons and fields.
+}

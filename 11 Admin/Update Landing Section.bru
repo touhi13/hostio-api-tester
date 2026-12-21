@@ -1,0 +1,37 @@
+meta {
+  name: Update Landing Section
+  type: http
+  seq: 52
+}
+
+put {
+  url: {{base_url}}/api/v1/admin/landing/hero
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "is_visible": true,
+    "content": {
+      "en": {
+        "title": "Run your whole restaurant from one place",
+        "subtitle": "{app} brings the till, the kitchen and online orders together.",
+        "primary_label": "Start free",
+        "secondary_label": "See pricing"
+      }
+    }
+  }
+}
+
+docs {
+  Keys: hero, features, steps, testimonials, pricing, faq, cta. Each language sent replaces that language. {app} = the platform name on the public page.
+}

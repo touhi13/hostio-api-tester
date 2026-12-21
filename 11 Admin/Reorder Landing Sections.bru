@@ -1,0 +1,25 @@
+meta {
+  name: Reorder Landing Sections
+  type: http
+  seq: 53
+}
+
+put {
+  url: {{base_url}}/api/v1/admin/landing/order
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "keys": ["hero", "features", "steps", "testimonials", "pricing", "faq", "cta"]
+  }
+}
