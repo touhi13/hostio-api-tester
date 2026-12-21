@@ -1,0 +1,48 @@
+meta {
+  name: Delivery Hero Order
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{base_url}}/api/v1/public/webhooks/delivery-hero/order/{{dh_remote_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "token": "set-by-the-script",
+      "code": "demo-0001",
+      "expeditionType": "delivery",
+      "customer": {"firstName": "Delivery", "lastName": "guest", "mobilePhone": "+8801700000000"},
+      "delivery": {"address": {"street": "Road 11", "number": "7", "postcode": "1213", "city": "Dhaka"}, "riderPickupTime": null},
+      "products": [{"remoteCode": "DA-101", "quantity": "1", "selectedToppings": []}],
+      "callbackUrls": {}
+  }
+}
+
+script:pre-request {
+  // Delivery Hero's middleware token: HS512 over {"service":"middleware"}
+  // with the integration's plugin secret.
+  const crypto = require('crypto');
+  const b64 = (value) => Buffer.from(value).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  const head = b64(JSON.stringify({ typ: 'JWT', alg: 'HS512' }));
+  const body = b64(JSON.stringify({ service: 'middleware' }));
+  const sig = crypto.createHmac('sha512', bru.getEnvVar('dh_plugin_secret') || 'plugin-secret').update(head + '.' + body).digest('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  req.setHeader('Authorization', 'Bearer ' + head + '.' + body + '.' + sig);
+  const data = req.getBody();
+  data.token = 'dh-' + Date.now();
+  req.setBody(JSON.stringify(data));
+}
+
+docs {
+  Delivery Hero (plan #45, guide v169 section 209). remoteId = the integration's POS vendor id
+  (Hostio makes it); answers {remoteResponse: {remoteOrderId}}. Unknown vendor or bad token: 401;
+  unmapped dish: 400 MENU_ACCOUNT_SETTINGS.
+}

@@ -1,0 +1,39 @@
+meta {
+  name: Delivery Hero Order Status
+  type: http
+  seq: 30
+}
+
+put {
+  url: {{base_url}}/api/v1/public/webhooks/delivery-hero/remoteId/{{dh_remote_id}}/remoteOrder/{{order_id}}/posOrderStatus
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "status": "ORDER_CANCELLED",
+      "message": "Customer cancelled"
+  }
+}
+
+script:pre-request {
+  // Delivery Hero's middleware token: HS512 over {"service":"middleware"}
+  // with the integration's plugin secret.
+  const crypto = require('crypto');
+  const b64 = (value) => Buffer.from(value).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  const head = b64(JSON.stringify({ typ: 'JWT', alg: 'HS512' }));
+  const body = b64(JSON.stringify({ service: 'middleware' }));
+  const sig = crypto.createHmac('sha512', bru.getEnvVar('dh_plugin_secret') || 'plugin-secret').update(head + '.' + body).digest('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  req.setHeader('Authorization', 'Bearer ' + head + '.' + body + '.' + sig);
+
+}
+
+docs {
+  ORDER_CANCELLED cancels the Hostio order (realtime marketplace_cancelled); ORDER_PICKED_UP sets picked_up_at.
+}

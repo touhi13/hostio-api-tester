@@ -1,0 +1,31 @@
+meta {
+  name: Delivery Hero Menu Import
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{base_url}}/api/v1/public/webhooks/delivery-hero/menuimport/{{dh_remote_id}}?vendorCode=V1&menuImportId=M1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  // Delivery Hero's middleware token: HS512 over {"service":"middleware"}
+  // with the integration's plugin secret.
+  const crypto = require('crypto');
+  const b64 = (value) => Buffer.from(value).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  const head = b64(JSON.stringify({ typ: 'JWT', alg: 'HS512' }));
+  const body = b64(JSON.stringify({ service: 'middleware' }));
+  const sig = crypto.createHmac('sha512', bru.getEnvVar('dh_plugin_secret') || 'plugin-secret').update(head + '.' + body).digest('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+  req.setHeader('Authorization', 'Bearer ' + head + '.' + body + '.' + sig);
+
+}
+
+docs {
+  Delivery Hero asks for the menu: 202, and the catalog push is queued.
+}
