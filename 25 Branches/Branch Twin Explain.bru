@@ -1,0 +1,29 @@
+meta {
+  name: Branch Twin Explain
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/branches/twin/explain
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "menu_item_id": {{menu_item_id}},
+    "days": 28
+  }
+}
+
+docs {
+  AI plan feature (v200 §239.2, v201). 202 an AI draft (branch_twin) that
+  only the asker reads at ai/drafts/{id}; text only, never applied. Guest
+  comments reach the AI only with customers.manage, contact details removed.
+}

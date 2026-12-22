@@ -1,0 +1,28 @@
+meta {
+  name: Branch Twin
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/branches/twin?menu_item_id={{menu_item_id}}&days=28
+  body: none
+  auth: none
+}
+
+params:query {
+  menu_item_id: {{menu_item_id}}
+  days: 28
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  reports.view at the flagship (plan #110, guide v200 §239.1). One dish in
+  every location: price, recipe, sold, waste per 100, ingredient stock-count
+  difference, kitchen minutes, suggestion take-up, low ratings; best location
+  per measure.
+}
