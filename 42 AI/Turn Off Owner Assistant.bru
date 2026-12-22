@@ -1,0 +1,20 @@
+meta {
+  name: Turn Off Owner Assistant
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/owner-assistant
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  Owners (v202 §240.1).
+}

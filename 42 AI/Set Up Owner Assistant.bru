@@ -1,0 +1,29 @@
+meta {
+  name: Set Up Owner Assistant
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/owner-assistant
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "channel": "whatsapp",
+    "phone": "+8801700000000",
+    "pin": "4821"
+  }
+}
+
+docs {
+  Owners (v202 §240.1). Answers text_to_send (HOSTIO + code) once: text it
+  from that phone to the business number to prove it. Use a test number.
+}
