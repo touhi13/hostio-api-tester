@@ -1,0 +1,20 @@
+meta {
+  name: Withdraw Cover
+  type: http
+  seq: 21
+}
+
+delete {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/{{scheduled_shift_id}}/cover
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  schedule.manage (v198 §238.2). Open offers become withdrawn.
+}

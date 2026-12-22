@@ -1,0 +1,22 @@
+meta {
+  name: Cover Candidates
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/{{scheduled_shift_id}}/cover
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  schedule.manage (plan #109, guide v198 §238.1). Members free for the shift,
+  best first (role, no overtime, 10 hours of rest, fewest hours this week),
+  and the offers made so far.
+}

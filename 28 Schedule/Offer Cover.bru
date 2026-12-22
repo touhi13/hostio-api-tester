@@ -1,0 +1,28 @@
+meta {
+  name: Offer Cover
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/{{scheduled_shift_id}}/cover
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "user_ids": [2],
+    "note": "Can anyone take this shift?"
+  }
+}
+
+docs {
+  schedule.manage (v198 §238.2). Only members in the candidate list (422
+  user_ids); each gets a shift_cover_offered notification.
+}

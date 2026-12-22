@@ -1,0 +1,21 @@
+meta {
+  name: Accept Cover Offer
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/cover-offers/{{shift_cover_offer_id}}/accept
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  The person offered (v198 §238.3, v199). The first to accept takes the shift;
+  422 offer when taken, withdrawn, started or the shift changed since.
+}

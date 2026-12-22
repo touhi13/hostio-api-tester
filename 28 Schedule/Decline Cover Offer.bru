@@ -1,0 +1,20 @@
+meta {
+  name: Decline Cover Offer
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/schedule/cover-offers/{{shift_cover_offer_id}}/decline
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  The person offered (v198 §238.3).
+}
