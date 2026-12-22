@@ -1,0 +1,29 @@
+meta {
+  name: List Procedures
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/sop
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~category: safety
+  ~search: rice
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every member (plan #104, guide v191 §231.1). The location's procedures:
+  title, category (kitchen, front, cleaning, safety, other), body, quiz.
+}

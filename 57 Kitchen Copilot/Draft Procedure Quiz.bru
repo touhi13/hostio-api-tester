@@ -1,0 +1,25 @@
+meta {
+  name: Draft Procedure Quiz
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/sop/{{sop_id}}/ai/quiz
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  menu.manage and the AI plan feature (plan #104, guide v191 §231.3). 202
+  with a sop_quiz draft; approve it at ai/drafts/{id}/approve to save it as
+  the procedure's quiz.
+}

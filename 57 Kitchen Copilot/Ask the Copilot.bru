@@ -1,0 +1,33 @@
+meta {
+  name: Ask the Copilot
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/copilot/ask
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "question": "How do we cool the rice?"
+  }
+}
+
+docs {
+  kitchen.cook (plan #104, guide v191 §231.2). Answers the matching
+  procedure and recipe passages as sources S1… at once. With AI: 202 and a
+  draft to poll at ai/drafts/{id} for the cited answer (asker only). Without
+  AI or with nothing matched: 200, draft null and a reason (no_sources,
+  ai_off, not_in_plan, quota_reached).
+}

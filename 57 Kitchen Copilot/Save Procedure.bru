@@ -1,0 +1,33 @@
+meta {
+  name: Save Procedure
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/sop
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "Cooling cooked rice",
+    "category": "safety",
+    "body": "Spread cooked rice in shallow trays.\n\nCool it to fridge temperature within 90 minutes, then cover, label and date it."
+  }
+}
+
+docs {
+  menu.manage (plan #104, guide v191 §231.1). PUT …/sop/{{sop_id}} updates
+  (any field; a new body clears the quiz), DELETE removes. Blank lines split
+  the passages the copilot cites.
+}
