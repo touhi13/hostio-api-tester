@@ -1,0 +1,32 @@
+meta {
+  name: Log Temperature
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/food-safety/logs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "temperature_point_id": {{temperature_point_id}},
+    "reading_c": 7.5
+  }
+}
+
+docs {
+  kitchen.cook or menu.manage (plan #105, guide v193 §233.2). Out of range:
+  needs_action true and the owners and managers are notified. GET …/logs
+  lists (?from, ?to, ?point, ?needs_action=1).
+}

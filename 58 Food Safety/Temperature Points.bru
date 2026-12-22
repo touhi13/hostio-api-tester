@@ -1,0 +1,27 @@
+meta {
+  name: Temperature Points
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/food-safety/points
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  kitchen.cook or menu.manage (plan #105, guide v193 §233.1). POST with
+  {name, kind, min_c?, max_c?} creates (menu.manage; the usual range by
+  kind when left out); PUT and DELETE …/points/{{temperature_point_id}}
+  (a point with readings cannot be deleted, v194: turn it off);
+  POST …/points/{{temperature_point_id}}/sensor-token shows a sensor token once.
+}

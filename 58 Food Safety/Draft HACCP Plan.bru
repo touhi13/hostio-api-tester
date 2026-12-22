@@ -1,0 +1,25 @@
+meta {
+  name: Draft HACCP Plan
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/food-safety/ai/haccp
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  menu.manage and the AI plan feature (plan #105, guide v193 §233.4). 202
+  with a haccp_plan draft; approving it at ai/drafts/{id}/approve saves the
+  "HACCP plan" procedure.
+}

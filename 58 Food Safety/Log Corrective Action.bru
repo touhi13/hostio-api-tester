@@ -1,0 +1,30 @@
+meta {
+  name: Log Corrective Action
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/food-safety/logs/{{temperature_log_id}}/action
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "corrective_action": "Moved stock to the reach-in; door seal reported."
+  }
+}
+
+docs {
+  kitchen.cook or menu.manage (plan #105, guide v193 §233.2, v194). Only for
+  an out-of-range reading, once (422 corrective_action otherwise).
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Print Labels
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/food-safety/labels
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "menu_item_id": {{menu_item_id}},
+    "copies": 2
+  }
+}
+
+docs {
+  kitchen.cook or menu.manage (plan #105, guide v193 §233.3). Queues a
+  label print job on the dish's station: prepared time, use-by from the
+  dish's shelf_life_hours (422 menu_item_id when unset), allergens.
+}

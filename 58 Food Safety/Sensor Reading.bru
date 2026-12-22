@@ -1,0 +1,30 @@
+meta {
+  name: Sensor Reading
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/v1/public/sensors/temperature
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{sensor_token}}
+}
+
+body:json {
+  {
+    "reading_c": 4.2
+  }
+}
+
+docs {
+  Public, for a temperature sensor (plan #105, guide v193 §233.1). The
+  Bearer token is the point's sensor token (shown once); 401 when unknown.
+}
