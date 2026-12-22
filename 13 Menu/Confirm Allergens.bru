@@ -1,0 +1,27 @@
+meta {
+  name: Confirm Allergens
+  type: http
+  seq: 42
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/items/{{menu_item_id}}/allergens/confirm
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  menu.manage (plan #99, guide v178 §218.2). A named person confirms the
+  dish's allergens; sets allergens_checked_at. 422 allergens while the
+  recipe contains an allergen the dish does not list. The confirmation is
+  cleared when the recipe's ingredients, an ingredient's allergens or the
+  dish's own allergens change. Audited as menu.allergens_checked.
+}

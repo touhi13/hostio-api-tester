@@ -1,0 +1,30 @@
+meta {
+  name: Allergen Sheet
+  type: http
+  seq: 41
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/allergens
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~format: csv
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  menu.manage (plan #99, guide v178 §218.3). Every dish (not combos): its
+  listed allergens, the allergens its recipe's ingredients contain, the
+  missing ones (in the recipe, not listed) and who confirmed them.
+  format=csv downloads the same sheet. Fixed rules, no AI.
+}
