@@ -1,0 +1,36 @@
+meta {
+  name: Read a Message
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/message-orders
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "source": "whatsapp",
+    "body": "12 kacchi biryani for our office at 2pm tomorrow, one nut allergy",
+    "guest_name": "Rina",
+    "contact": "+8801700000000"
+  }
+}
+
+docs {
+  chat.reply (plan #106, guide v195 §235.1). A pasted message (or
+  chat_conversation_id instead of body) becomes a draft order: lines
+  matched to the menu, guest_points and unclear, lead_score. With AI the
+  message is read; without it the draft starts empty. The guest is never
+  answered automatically. GET …/message-orders?status=new lists them.
+}

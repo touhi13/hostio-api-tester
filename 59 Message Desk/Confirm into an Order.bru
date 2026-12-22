@@ -1,0 +1,26 @@
+meta {
+  name: Confirm into an Order
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/message-orders/{{message_order_id}}/confirm
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  chat.reply (plan #106, guide v195 §235.2). Every line must be matched with
+  a quantity (422 draft). Creates a takeaway order (scheduled when the
+  pickup is ahead) and answers order_id. POST …/dismiss closes a message
+  without an order.
+}

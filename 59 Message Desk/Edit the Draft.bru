@@ -1,0 +1,34 @@
+meta {
+  name: Edit the Draft
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/message-orders/{{message_order_id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "pickup_at": "2026-12-23 13:00",
+    "items": [
+      { "menu_item_id": {{menu_item_id}}, "quantity": 12, "notes": "less oil" }
+    ]
+  }
+}
+
+docs {
+  chat.reply (plan #106, guide v195 §235.2). Replaces the lines (matched
+  again) and any of order_type, pickup_at, party_size, notes; recomputes the
+  total and the lead score.
+}
