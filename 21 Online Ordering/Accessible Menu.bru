@@ -1,0 +1,20 @@
+meta {
+  name: Accessible Menu
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{base_url}}/api/v1/public/menu/{{restaurant_slug}}/accessible
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Public (plan #114, guide v207 §244.1). One sentence per dish for screen
+  readers: price, description, sizes, allergens and diet in words.
+}

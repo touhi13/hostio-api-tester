@@ -1,0 +1,26 @@
+meta {
+  name: Text Order
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{base_url}}/api/v1/public/menu/{{restaurant_slug}}/text-order
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "text": "2 half kacchi biryani, a mango lassi no ice"
+  }
+}
+
+docs {
+  Public (v207 §244.2). A typed order read into dish lines; nothing is
+  ordered.
+}
