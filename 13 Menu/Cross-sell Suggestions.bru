@@ -13,6 +13,7 @@ get {
 params:query {
   items[]: {{menu_item_id}}
   limit: 3
+  ~session: order-local-id-123
 }
 
 headers {
@@ -21,5 +22,5 @@ headers {
 }
 
 docs {
-  What to offer next to the order so far, at the till (guide v156 section 195.2). items[] are the menu item ids on the order (a combo by its own id); reason often_with (with with_menu_item_id and share) or popular_now. Any member may call it.
+  What to offer next to the order so far, at the till (guide v156 section 195.2). items[] are the menu item ids on the order (a combo by its own id); reason often_with (with with_menu_item_id and share) or popular_now. Any member may call it. Upsell lab (v189 §229.2, v190): session = the order being built; the answer has variant shown, holdout (no suggestions) or null; only calls with a session are counted.
 }

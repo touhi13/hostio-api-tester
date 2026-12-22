@@ -13,6 +13,8 @@ get {
 params:query {
   items[]: {{menu_item_id}}
   limit: 3
+  ~session: cart-abc-123
+  ~channel: storefront
 }
 
 headers {
@@ -20,5 +22,5 @@ headers {
 }
 
 docs {
-  Suggestions for the guest cart, the table QR menu and kiosks (guide v156 section 195.3). Same answer as the till without share; at=<ISO instant> for an order for later; empty when the restaurant turned cross_sell_enabled off. Add the dish with from_suggestion: true on its item.
+  Suggestions for the guest cart, the table QR menu and kiosks (guide v156 section 195.3). Same answer as the till without share; at=<ISO instant> for an order for later; empty when the restaurant turned cross_sell_enabled off. Add the dish with from_suggestion: true on its item. Upsell lab (v189 §229.2–§229.3, v190): session = the cart id (send it again as upsell_session on the order), channel storefront, qr or kiosk; variant shown, holdout (no suggestions) or null.
 }

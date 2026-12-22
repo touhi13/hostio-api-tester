@@ -1,0 +1,32 @@
+meta {
+  name: Upsell Lab
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/upsell/lab
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~from: 2026-12-01
+  ~to: 2026-12-22
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  reports.view and the analytics plan feature (plan #103, guide v189 §229.5,
+  v190). Suggestions shown and taken, conversion and added revenue by
+  channel and dish, and shown against holdout orders (average order, lines
+  per order); lift_pct only once both groups have 100 orders. Default the
+  last 30 days, at most 92 (422 to).
+}
