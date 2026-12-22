@@ -1,0 +1,20 @@
+meta {
+  name: Claims
+  type: http
+  seq: 38
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/disputes
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  accounting.manage (v205 §242.2).
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Update Claim
+  type: http
+  seq: 40
+}
+
+put {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/disputes/{{delivery_dispute_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "status": "filed",
+    "external_reference": "CASE-1"
+  }
+}
+
+docs {
+  accounting.manage (v205 §242.2). draft -> filed or dismissed; filed -> won
+  (recovered_amount up to the claim) or lost; message only while draft.
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Draft Claim
+  type: http
+  seq: 39
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/disputes
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "kind": "unpaid",
+    "order_id": {{order_id}}
+  }
+}
+
+docs {
+  accounting.manage (v205 §242.2). A draft with a message to paste into the
+  app's support form; nothing is sent.
+}

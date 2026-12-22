@@ -1,0 +1,21 @@
+meta {
+  name: Claim Candidates
+  type: http
+  seq: 37
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/delivery-integrations/{{delivery_integration_id}}/disputes/candidates
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  accounting.manage (plan #113, guide v205 §242.1). Orders paid short on a
+  payout line, or unpaid 14 days after completion, without a claim yet.
+}
