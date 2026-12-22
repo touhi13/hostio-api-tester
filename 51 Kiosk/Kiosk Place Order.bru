@@ -21,6 +21,7 @@ body:json {
       "type": "takeaway",
       "payment": "counter",
       "guest_name": "Sam",
+      "upsell_session": "kiosk-cart-1",
       "items": [{ "menu_item_id": 1, "quantity": 2 }]
   }
 }
@@ -28,4 +29,5 @@ body:json {
 docs {
   payment card or counter. card_error says why the reader could not start.
   422 type, payment, restaurant (closed). Guide v104 section 140.2.
+  upsell_session: the cart's suggestions session (mobile v103 §142.2).
 }
