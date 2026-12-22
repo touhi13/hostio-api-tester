@@ -1,0 +1,33 @@
+meta {
+  name: Explain Missing Stock
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/waste/missing/{{missing_line_id}}/answer
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+      "cause": "recipe",
+      "note": "Portions grew to 250 g"
+  }
+}
+
+docs {
+  waste.log. cause: waste (thrown away, not logged), count_error, recipe
+  (recipe uses more) or unknown; note optional (255). Once per line: a
+  second answer is 422 "line"; another location's line is 404. There is no
+  theft answer on purpose (guide v175 §215.2).
+}

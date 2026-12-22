@@ -1,0 +1,26 @@
+meta {
+  name: Missing Stock
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/waste/missing
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  waste.log (plan #97). Stock the counts of the last 14 days found missing
+  that nobody put down as waste, biggest cost first: missing_qty, cost, the
+  item's previous count (since) and up to five dishes using it. Answer one
+  with Explain Missing Stock (guide v175 §215.2).
+}
