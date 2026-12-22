@@ -1,0 +1,23 @@
+meta {
+  name: Assistant Prepared Order
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/assistant-carts/{{assistant_cart}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Public (plan #101, guide v181 §221.2). The order an AI assistant prepared,
+  for the storefront order page to fill in: order_type, guest, lines with
+  available, estimated_total. 404 when the link is unknown, used or past
+  its 2 hours. Send assistant_cart with POST …/orders so the order counts
+  for the assistant.
+}

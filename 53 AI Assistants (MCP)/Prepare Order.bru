@@ -1,0 +1,29 @@
+meta {
+  name: Prepare Order
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/mcp/{{restaurant_slug}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  User-Agent: Claude-User/1.0
+}
+
+body:json {
+  {"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {"name": "prepare-order", "arguments": {"order_type": "takeaway", "items": [{"menu_item_id": {{menu_item_id}}, "quantity": 2}], "guest_name": "Rina", "phone": "+8801700000000"}}}
+}
+
+docs {
+  Plan #101, guide v181 §221.2. Prepares an order for the guest and answers
+  with checkout_url (…/order/{slug}?assistant_cart=TOKEN, 2 hours), the
+  priced lines and estimated_total. Nothing is ordered: the guest opens the
+  link and places it. Refused by the restaurant's policy
+  (assistant_orders_enabled, assistant_order_max_total, assistant_daily_cap).
+  The User-Agent decides the assistant family in the traffic report.
+}

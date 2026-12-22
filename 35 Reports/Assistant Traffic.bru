@@ -1,0 +1,32 @@
+meta {
+  name: Assistant Traffic
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/assistant/traffic
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~from: 2026-12-01
+  ~to: 2026-12-22
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  reports.view and the analytics plan feature (plan #101, guide v181
+  §221.3). What outside AI assistants asked the MCP server and what it
+  turned into, by day, tool and assistant: requests, refused, errors,
+  bookings, prepared and placed orders, sales. Default the last 30 days,
+  at most 92 (422 to).
+}

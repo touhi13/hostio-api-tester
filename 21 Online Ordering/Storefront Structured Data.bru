@@ -1,0 +1,22 @@
+meta {
+  name: Storefront Structured Data
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{base_url}}/api/v1/public/restaurants/{{restaurant_slug}}/structured-data
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/ld+json
+}
+
+docs {
+  Public (plan #101, guide v181 §221.4, v182). The storefront as schema.org
+  JSON-LD: Restaurant, opening hours, menu with offers and diets, order and
+  reserve actions. Cacheable 5 minutes; safe to embed in a script tag as
+  it comes.
+}
