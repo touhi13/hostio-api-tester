@@ -1,0 +1,29 @@
+meta {
+  name: Suggest from a Photo
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/waste/photo-suggest
+  body: multipartForm
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:multipart-form {
+  photo: @file(./fixtures/waste.jpg)
+}
+
+docs {
+  waste.log, inventory and AI plan features (plan #107, guide v196 §236.2).
+  A photo of waste read into suggested dishes or stock items with rough
+  quantities and confidence. The photo is not kept; nothing is logged.
+}

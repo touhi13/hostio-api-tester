@@ -1,0 +1,31 @@
+meta {
+  name: Parse Spoken Count
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/inventory/counts/parse
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "text": "chicken twelve kilo, onions 5 and basmati rice 3.5"
+  }
+}
+
+docs {
+  inventory.manage (plan #107, guide v196 §236.1). Dictated text (no AI) or
+  multipart audio (transcribed with the restaurant's AI) into count lines
+  matched to stock items, plus unmatched phrases. Nothing is saved.
+}
