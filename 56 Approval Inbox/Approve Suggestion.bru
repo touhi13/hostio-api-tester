@@ -6,7 +6,7 @@ meta {
 
 post {
   url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/proposals/{{proposal_id}}/approve
-  body: none
+  body: json
   auth: bearer
 }
 
@@ -18,9 +18,17 @@ auth:bearer {
   token: {{token}}
 }
 
+body:json {
+  {
+    "message": "Hi Sadia, we are sorry your visit was not what you expected. Please come back and let us make it right."
+  }
+}
+
 docs {
-  The kind's permission (plan #100, guide v179 §219.3, v180). Runs the
-  action now. 422 proposal when it is no longer open or the dish changed
-  since (then it lapses). Follows the clock-in rule of the availability
-  toggle (403 CLOCK_IN_REQUIRED). Audited as proposal.approved.
+  The kind's permission (plan #100, guide v179 §219.3, v180; guest_recovery
+  v187 §227.2). Runs the action now. 422 proposal when it is no longer open
+  or the dish or feedback changed since (then it lapses). message (optional,
+  max 1000) rewords a guest_recovery reply; other kinds ignore it. Follows
+  the clock-in rule of the availability toggle (403 CLOCK_IN_REQUIRED).
+  Audited as proposal.approved.
 }
