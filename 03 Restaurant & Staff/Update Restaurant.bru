@@ -43,6 +43,8 @@ body:json {
       "clock_in_early_minutes": 15,
       "unscheduled_clock_in": "flag",
       "auto_clock_out_hours": 16,
+      "kitchen_target_minutes": 20,
+      "ready_estimates_enabled": true,
       "operating_hours": [
           {
               "day_of_week": 1,
@@ -63,4 +65,8 @@ docs {
   loyalty_enabled: switching it on needs the loyalty plan feature (422
   otherwise); keeping it on or switching it off always works (guide v68
   §104.2).
+
+  kitchen_target_minutes (3–180): a KDS ticket's target when no dish time
+  is known; ready_estimates_enabled: guests and AI assistants see a
+  ready-time range while the kitchen cooks (guide v174 §214.1).
 }

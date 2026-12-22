@@ -1,0 +1,27 @@
+meta {
+  name: Prep Times
+  type: http
+  seq: 40
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/prep-times
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  menu.manage. The kitchen clock (plan #96): each dish's learned time from
+  sent to ready over the last 28 days (typical = median, minutes = 80th
+  percentile, samples), the minutes staff set (prep_minutes), the target in
+  use and its source (learned, dish, station, default), slowest first; and
+  the stations' averages. Learned after 5 plates (guide v174 §214.3).
+}
