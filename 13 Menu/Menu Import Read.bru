@@ -1,0 +1,26 @@
+meta {
+  name: Menu Import Read
+  type: http
+  seq: 43
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/import/read
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:multipart-form {
+  file: @file(menu.jpg)
+}
+
+docs {
+  menu.manage, AI plan feature (plan #112, guide v204 §241.1). Pick a photo or
+  PDF of a printed menu (jpg, png, webp, pdf, 10 MB). Answers the draft;
+  nothing is saved.
+}

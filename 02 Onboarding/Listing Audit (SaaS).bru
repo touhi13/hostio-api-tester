@@ -1,0 +1,21 @@
+meta {
+  name: Listing Audit (SaaS)
+  type: http
+  seq: 45
+}
+
+get {
+  url: {{base_url}}/api/v1/onboarding/{{restaurant_id}}/audit
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  settings.manage, SaaS edition only (v204 §241.3). Nine fixed checks of the
+  new listing with a score; 404 in the CodeCanyon edition.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Menu Import Apply
+  type: http
+  seq: 44
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/menu/import/apply
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "categories": [
+      { "name": "Biryani", "items": [ { "name": "Chicken Biryani", "description": null, "price": 220 } ] }
+    ]
+  }
+}
+
+docs {
+  menu.manage (v204 §241.2). Adds the reviewed draft; same-name dishes are
+  skipped and listed.
+}
