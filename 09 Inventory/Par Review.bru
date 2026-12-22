@@ -1,0 +1,26 @@
+meta {
+  name: Par Review
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/inventory/par-review
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  inventory.manage (plan #108, guide v197 §237.1). Each stock item's par
+  against 28 days of use, stock-out days and waste share, with a suggested
+  par for 7 days of cover. Weekly par_change suggestions go to the approval
+  inbox.
+}

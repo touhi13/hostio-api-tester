@@ -1,0 +1,33 @@
+meta {
+  name: Draft from Forecast
+  type: http
+  seq: 40
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/purchasing/drafts/forecast
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "days": 3
+  }
+}
+
+docs {
+  purchasing.manage (plan #108, guide v197 §237.3). One draft purchase order
+  per supplier for what the next 1-14 days of the prep forecast need beyond
+  stock and the low-stock threshold; items without a supplier are listed.
+  422 days when stock already covers it. Drafts go through the usual
+  submission and approval.
+}
