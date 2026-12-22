@@ -1,0 +1,19 @@
+meta {
+  name: Public Job
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{base_url}}/api/v1/public/jobs/{{job_token}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Public (v208 §245.3). Answers, notice and free times.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Hiring Create Job
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/hiring/jobs
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "title": "Server",
+    "role": "server",
+    "status": "open",
+    "faqs": [{ "question": "Do I need experience?", "answer": "No, we train you." }]
+  }
+}
+
+docs {
+  staff.manage (v208 §245.1). Answers public_token for the public page.
+}

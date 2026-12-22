@@ -1,0 +1,28 @@
+meta {
+  name: Public Book Interview
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{base_url}}/api/v1/public/jobs/{{job_token}}/bookings
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "interview_slot_id": 1,
+    "name": "Test Candidate",
+    "phone": "+8801700000000",
+    "consent": true
+  }
+}
+
+docs {
+  Public (v208 §245.3). Answers cancel_token once. Use test details only.
+}
