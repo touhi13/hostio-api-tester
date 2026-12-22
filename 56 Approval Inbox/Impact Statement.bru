@@ -1,0 +1,30 @@
+meta {
+  name: Impact Statement
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/proposals/impact
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~month: 2026-12
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  reports.view and the analytics plan feature (plan #100, guide v179 §219.4,
+  v180). The month's statement from the ledger only, per kind and in total:
+  suggested, decided, undone, estimated (kept ones), measured (enough_data
+  only), not_enough_data, not_measured_yet.
+}

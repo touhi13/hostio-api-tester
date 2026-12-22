@@ -1,0 +1,25 @@
+meta {
+  name: Reject Suggestion
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/proposals/{{proposal_id}}/reject
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The kind's permission (plan #100, guide v179 §219.3, v180). Turns it
+  down; nothing changes. 422 proposal when not open. Follows the clock-in
+  rule (403 CLOCK_IN_REQUIRED). Audited as proposal.rejected.
+}

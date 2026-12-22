@@ -1,0 +1,26 @@
+meta {
+  name: Undo Suggestion
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/proposals/{{proposal_id}}/undo
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The kind's permission (plan #100, guide v179 §219.3, v180). Puts back
+  what an approved action changed, within 30 days. 422 proposal when
+  someone changed the dish again since. Follows the clock-in rule (403
+  CLOCK_IN_REQUIRED). Audited as proposal.undone.
+}

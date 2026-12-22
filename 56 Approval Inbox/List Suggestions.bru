@@ -1,0 +1,34 @@
+meta {
+  name: List Suggestions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/proposals
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~status: all
+  ~kind: dish_off
+  ~per_page: 25
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  menu.manage or menu.availability (plan #100, guide v179 §219.2, v180).
+  Open suggestions by money at stake; each member sees only the kinds their
+  role may decide (menu_price: menu.manage, dish_off: menu.availability).
+  status: open (default), approved, rejected, undone, expired, all.
+  Without reports.view (or the analytics plan feature) the estimate, dishes
+  sold and takings are left out. data.open_count is the badge.
+}

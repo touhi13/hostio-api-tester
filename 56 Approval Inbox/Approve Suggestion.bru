@@ -1,0 +1,26 @@
+meta {
+  name: Approve Suggestion
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/restaurants/{{restaurant_id}}/proposals/{{proposal_id}}/approve
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The kind's permission (plan #100, guide v179 §219.3, v180). Runs the
+  action now. 422 proposal when it is no longer open or the dish changed
+  since (then it lapses). Follows the clock-in rule of the availability
+  toggle (403 CLOCK_IN_REQUIRED). Audited as proposal.approved.
+}
