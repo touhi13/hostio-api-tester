@@ -1,0 +1,27 @@
+meta {
+  name: Public Interview Code
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{base_url}}/api/v1/public/jobs/{{job_token}}/verify-phone
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "phone": "+8801700000000"
+  }
+}
+
+docs {
+  Public (guide v211 §246.2). Only for posts with verify_phone; texts a
+  6-digit code through the SMS provider (the log driver writes it to the log
+  locally). Then book with "code". Use a test number.
+}
